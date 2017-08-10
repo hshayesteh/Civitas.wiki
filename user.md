@@ -1,4 +1,4 @@
-- As a user I need to be able to register to Civitas
+- As a user I need to be able to register on Civitas
 - As a user I should be able to send and receive uni-cast (private message) media (image, text, audio, video) messages
 - As a user I should be able to send and receive broadcast (group) media (image, text, audio, video) messages
 - As a user I should be able to create a chat group
