@@ -1,4 +1,4 @@
-**Community**
+### Community
 
 Actions: CRUD
 - Communities can have groups
@@ -8,52 +8,53 @@ Actions: CRUD
 Model
 
 ```
-{}
+{} 
 ```
 
-**Company**
+### Company
+
 - Companies have loctions
 - Companies can be created by representative (AR companies) or system generated
 (Police department)
 
 
-**User**
+### User
 
 Actions: CRUD
 - Users have location
 
-**Group**
+### Group
 
 Actions: CRUD
 - We have 2 types of groups, user's group and community groups
 - Groups have users
 
-**Message**
+### Message
 
 Actions: CRUD
 - Messages have 2 types of owners: User and Group
 
 
-**Location**
+### Location
 
 Actions: CRUD
 - Locations have owners
 
-**Asset**
+### Asset
 
 Actions: CRD
 - Assets belong to community
 - Assets have location, description and date
 - Assets have different types: image, video, audio
 
-**Entitlement**
+### Entitlement
 
 Endpoints:
 - Authorize
 - Authenticate
 - GetAllowedActions
 
-**Gateway**
+### Gateway
 
 - All the application routes are exposed here
 - Performs Authentication and Authorization
@@ -61,7 +62,7 @@ Endpoints:
 route actions
 
 
-**Factory**
+### Factory
 
 - Is called by Gateway to perform actions
 - Calls the respective services to perform the route actions
