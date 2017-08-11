@@ -1,7 +1,8 @@
 - As a user I need to be able to register on Civitas
 - As a user I should be able to send and receive uni-cast (private message) media (image, text, audio, video) messages
 - As a user I should be able to send and receive broadcast (group) media (image, text, audio, video) messages
-- As a user I should be able to create a chat group
+- As a user I need to be able to delete a message 
+- As a user I should be able to create and delete chat group
 - As a user I should be able to add/remove users to a chat group
 - As a user I should be able to mute/unmute a chat group or another user
 - As a user I need a need a contact list
@@ -35,6 +36,5 @@ are in need of help and I might be able to service
 1) Contact details of the AR groups active in the neighborhood
 2) Emergency numbers: Police, Ambulance, ER, Fire department
 - An an app I need allow emergency services to be registered along with their geospatial information
-
 
 
