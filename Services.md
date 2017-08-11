@@ -3,12 +3,24 @@
 Actions: CRUD
 - Communities can have groups
 - Communities have location 
+- Communities have companies
+
+Model
+
+```
+{}
+```
+
+**Company**
+- Companies have loctions
+- Companies can be created by representative (AR companies) or system generated
+(Police department)
+
 
 **User**
 
 Actions: CRUD
-- We have 3 types of users, AR and Normal users
-- Users provide their location which will be stored on location service
+- Users have location
 
 **Group**
 
