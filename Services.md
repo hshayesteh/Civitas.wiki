@@ -33,10 +33,28 @@ Model
 
 } 
 ```
-### User
+### Address
 
 Actions: CRUD
-- Persons are just random individuals that are used for different puprposes
+Model
+
+```
+{
+   "line 1" (string),
+   "line 2" (string),
+   "city" (string),
+   "province" (string),(optional)
+   "state" (string),(optional),
+   "country" (string),
+   "postal-code" (number)
+} 
+```
+
+### Person
+
+Actions: CRUD
+- Persons are just random individuals that are used for different purposes
+
 
 ### User
 
