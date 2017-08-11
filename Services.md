@@ -8,7 +8,12 @@ Actions: CRUD
 Model
 
 ```
-{} 
+{
+   "name" (string),
+   "location" (_id),
+   "groups"  ([_id]),
+   "companies" ([_id])
+} 
 ```
 
 ### Company
@@ -17,6 +22,21 @@ Model
 - Companies can be created by representative (AR companies) or system generated
 (Police department)
 
+Model
+
+```
+{
+   "name" (string),
+   "location" (_id),
+   "type" (enum["rep", "sys"]),
+    "representative" : ([_id]), ids of persons,
+
+} 
+```
+### User
+
+Actions: CRUD
+- Persons are just random individuals that are used for different puprposes
 
 ### User
 
