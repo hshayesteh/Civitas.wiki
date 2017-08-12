@@ -10,4 +10,4 @@ NodeJs, Socket.io, Redis (Pub-Sub),
 
 ### Notes:
 - Socket.io will stop working once we scale
-![](## Backend Stack  NodeJs, Socket.io, Redis (Pub-Sub), )
+![](https://raw.githubusercontent.com/rajaraodv/redispubsub/master/pics/socketio1Instance.png)
