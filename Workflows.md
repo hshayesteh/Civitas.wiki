@@ -1,8 +1,14 @@
-
 ## User registration
 - User provides the necessary info including the location
-- A http request is sent to the Registration Service to register user and generate confirmation code
-- A http request is sent to the Registration Service to confirm user's registration
+- An http request is sent to Factory to:
+ - Register user on the Registration Service and generate confirmation code
+ - Save the location on Location Service
+ - Save the address on Address Service
+ - Save phone numbers on Phone Number Service
+
+- User enters the confirmation code  
+- A http request is sent to the Registration Service to confirm user's registration 
+
 
 ## Inviting friends
 - User provides the necessary info for invitation
@@ -15,9 +21,10 @@
 ## Creating a Group
 - User provides the necessary info for the new group
 - This will open a new screen to allow user to add members from its contacts
-- An http request is sent to the server to create the Group and Chat
-- The factory will call Group service to create the new group and Chat service to create the
-chat
+- An http request is sent to the Factory:
+ - Factory will call the Group service to create the Group
+ - Factory will call the Chat service to create the Chat
+
 - A Chat is created on the user's device
 
 
