@@ -221,12 +221,13 @@ route actions
 
 ### [Registration]
 
-- Registers users:
- Uses [speakeasy](https://github.com/speakeasyjs/speakeasy) to generate confirmation code
+-- Registers users:
+ - Uses [speakeasy](https://github.com/speakeasyjs/speakeasy) to generate confirmation code
  and uses [twilio](https://www.twilio.com) to SMS the code to the user's device
+ - This is also another node library that uses twilio [node-twilio-verify](https://github.com/bcfchen/node-twilio-verify)
 
-- Confirms registration:
- The confirmation code is verified against the database and if successful, the user will be activated
+-- Confirms registration:
+ -The confirmation code is verified against the database and if successful, the user will be activated
 
 **Model**
 
