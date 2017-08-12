@@ -41,7 +41,12 @@ chats
 - Otherwise if new messages are found, an indicator of some sort will be displayed notifying the user of the new messages
 
 
-
+## Quick Cry
+- User pushes the Quick Cry button and records a voice message
+- The message along with the user's location is sent captured
+- An http call is made to server to notify the interested parties
+- Factory will retrieve all the companies from the Location service and will 
+ send a request to Quick Cry service
 
 
 
