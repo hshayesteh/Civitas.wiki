@@ -167,8 +167,16 @@ route actions
    "from" (_id), (this can be a user or group),
    "to" (this can be a user or group),
    "type" (enum["unicast", "broadcast"]),
+   "status" (enum["delivered", "sent", "read", "acknowledged", "created"]),
 } 
 ```
+
+**Statuses**
+"created" : The initial status of the message meaning that it has departed the client's device
+"acknowledged": Means the the Message Hub has received the message
+"sent": Means that the message has been published by the hub
+"delivered": Means that the message has reached the client's device
+"read": Means that message was read by the client
 
 
 ### [Message Hub]
@@ -208,9 +216,21 @@ route actions
 
 ### [Registration]
 
-- Registers users
-- Confirms registration
+- Registers users:
+ Uses [speakeasy](https://github.com/speakeasyjs/speakeasy) to generate confirmation code
+ and uses [twilio](https://www.twilio.com) to SMS the code to the user's device
 
+- Confirms registration:
+ The confirmation code is verified against the database and if successful, the user will be activated
+
+**Model**
+
+```
+{
+   "user-id" (_id),
+   "code" (string)
+} 
+```
 
 ### [User]
 
@@ -222,6 +242,7 @@ route actions
 ```
 {
    "name" (string),
+   "status" (enum["active", "inactive"]),
    "location-id" (_id),
    "addresses" : ([_id]) ,
    "ar-companies" : ([_id]), optional - The _id of the companies 
@@ -231,8 +252,6 @@ route actions
    "avatar-id" : (_id) out of above images one will be user as avatar
 } 
 ```
-
-
 
 
 
