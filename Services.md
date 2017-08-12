@@ -172,6 +172,7 @@ route actions
 ```
 
 **Statuses**
+
 "created" : The initial status of the message meaning that it has departed the client's device
 "acknowledged": Means the the Message Hub has received the message
 "sent": Means that the message has been published by the hub
