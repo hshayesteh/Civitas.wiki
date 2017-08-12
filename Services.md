@@ -281,7 +281,7 @@ through the Message Hub
    "phone-numbers" : ([_id])
    "images" : ([_id]), this is not an asset, rather the id of the image that we save
                        on the users device database,
-   "avatar-id" : (_id) out of above images one will be user as avatar
+   "avatar-id" : (_id) out of above images one will be used as avatar
 } 
 ```
 
