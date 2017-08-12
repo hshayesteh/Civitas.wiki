@@ -1,11 +1,11 @@
 ### Community
 
-Actions: CRUD
+**Actions**: CRUD
 - Communities can have groups
 - Communities have location 
 - Communities have companies
 
-Model
+**Model**
 
 ```
 {
@@ -22,7 +22,7 @@ Model
 - Companies can be created by representative (AR companies) or system generated
 (Police department)
 
-Model
+**Model**
 
 ```
 {
@@ -37,8 +37,9 @@ Model
 
 ### Address
 
-Actions: CRUD
-Model
+**Actions**: CRUD
+
+**Model**
 
 ```
 {
@@ -54,8 +55,9 @@ Model
 
 ### Phone Number
 
-Actions: CRUD
-Model
+**Actions**: CRUD
+
+**Model**
 
 ```
 {
@@ -67,8 +69,10 @@ Model
 
 ### Person
 
-Actions: CRUD
+**Actions**: CRUD
 - Persons are just random individuals that are used for different purposes
+
+**Model**
 
 ```
 {
@@ -82,10 +86,10 @@ Actions: CRUD
 
 ### User
 
-Actions: CRUD
+**Actions**: CRUD
 - Users have location
 
-Model
+**Model**
 
 ```
 {
@@ -101,11 +105,11 @@ Model
 
 ### Group
 
-Actions: CRUD
+**Actions**: CRUD
 - We have 2 types of groups, user's group and community groups
 - Groups have users
 
-Model
+**Model**
 
 ```
 {
@@ -120,7 +124,7 @@ Model
 
 ### Message
 
-Actions: CRUD
+**Actions**: CRUD
 - Messages have 2 types of owners: User and Group
 
 ```
@@ -152,7 +156,7 @@ Actions: CRUD
 
 ### Asset
 
-Actions: CRD
+**Actions**: CRD
 - Assets belong to community
 - Assets have location, description and date
 - Assets have different types: image, video, audio
