@@ -37,22 +37,20 @@
 ```
 
 ### [Chat]
-- This is a conversion that took place between 
 
 **Actions**: CRUD
-- Communities can have groups
-- Communities have location 
-- Communities have companies
 
 **Model**
 
 ```
 {
-   "name" (string),
-   "location-id" (_id),
-   "groups"  ([_id]),
-   "companies" ([_id])
-} 
+   "type" : (enum["direct", "group"]),
+   "owner-id" (_id) it will either a user or a group id
+   "messages" ([_id]) This is a stack where the new messages are added on top. We need to have some sort of 
+                      data retention policy for the messages,
+   "participants" ([_id]) the id of the users that participate in the chat
+}
+
 ```
 
 ### [Community]
