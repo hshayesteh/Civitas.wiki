@@ -45,6 +45,7 @@
 ```
 {
    "type" : (enum["direct", "group"]),
+   "status" : (enum["mute", "unmute"]),
    "owner-id" (_id) it will either a user or a group id
    "message-lane" ([_id]) This is a stack where the new messages are added on top. We need to have some sort of 
                       data retention policy for the messages,
