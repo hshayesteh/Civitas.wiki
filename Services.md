@@ -94,6 +94,19 @@
 ```
 
 
+### [Contact]
+
+**Actions**: CRUD
+
+**Model**
+
+```
+{
+   "user-id" (_id), the id of the user for which the contact is created
+   "contacts" ([_id]), the id of the user's contacts
+} 
+```
+
 ### [Entitlement]
 
 Endpoints:
