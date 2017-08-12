@@ -135,14 +135,16 @@ Actions: CRUD
 
 ### Location
 
-Actions: CRUD
+**Actions**: CRUD
 - Locations have owners`
+
+**Model**
 
 ```
 {
     "type": "Point",
     "coordinates": [-73.856077, 40.848447],
-    "owner-type", (enum["asset", "community", "company", "user", "" ])
+    "owner-type", (enum["asset", "community", "company"])
     "owner-id" (_id)
 }
 
@@ -154,6 +156,18 @@ Actions: CRD
 - Assets belong to community
 - Assets have location, description and date
 - Assets have different types: image, video, audio
+
+**Model**
+
+```
+{
+    "type": (enum["image" , "video", "audio"]),
+    "location-id" (_id),
+    "owner-type", (enum["community"]),
+    "owner-id" (_id)
+}
+
+```
 
 ### Entitlement
 
