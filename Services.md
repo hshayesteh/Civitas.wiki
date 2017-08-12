@@ -46,7 +46,7 @@
 {
    "type" : (enum["direct", "group"]),
    "owner-id" (_id) it will either a user or a group id
-   "messages" ([_id]) This is a stack where the new messages are added on top. We need to have some sort of 
+   "message-lane" ([_id]) This is a stack where the new messages are added on top. We need to have some sort of 
                       data retention policy for the messages,
    "participants" ([_id]) the id of the users that participate in the chat
 }
