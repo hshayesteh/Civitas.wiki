@@ -10,7 +10,7 @@ Model
 ```
 {
    "name" (string),
-   "location" (_id),
+   "location-id" (_id),
    "groups"  ([_id]),
    "companies" ([_id])
 } 
@@ -18,7 +18,7 @@ Model
 
 ### Company
 
-- Companies have loctions
+- Companies have locations
 - Companies can be created by representative (AR companies) or system generated
 (Police department)
 
@@ -27,12 +27,14 @@ Model
 ```
 {
    "name" (string),
-   "location" (_id),
+   "location-id" (_id),
    "type" (enum["rep", "sys"]),
-    "representative" : ([_id]), ids of persons,
-
+   "representative" : ([_id]), ids of persons,
+   "addresses" : ([_id]) ,
+   "phone-numbers" : ([_id])
 } 
 ```
+
 ### Address
 
 Actions: CRUD
@@ -50,10 +52,32 @@ Model
 } 
 ```
 
+### Phone Number
+
+Actions: CRUD
+Model
+
+```
+{
+   "number" (string),
+   "type" (enum["personal", "business", "home"])
+} 
+```
+
+
 ### Person
 
 Actions: CRUD
 - Persons are just random individuals that are used for different purposes
+
+```
+{
+   "name" (string),
+   "addresses" : ([_id]),
+   "phone-numbers" : ([_id])
+} 
+```
+
 
 
 ### User
@@ -61,22 +85,68 @@ Actions: CRUD
 Actions: CRUD
 - Users have location
 
+Model
+
+```
+{
+   "name" (string),
+   "location-id" (_id),
+   "addresses" : ([_id]) ,
+   "phone-numbers" : ([_id])
+   "images" : ([_id]), this is not an asset, rather the id of the image that we save
+                       on the users device database,
+   "avatar-id" : (_id) out of above images one will be user as avatar
+} 
+```
+
 ### Group
 
 Actions: CRUD
 - We have 2 types of groups, user's group and community groups
 - Groups have users
 
+Model
+
+```
+{
+   "name" (string),
+   "avatar-id" (_id), this is not an asset, rather the id of the image that we save
+                       on the users device database,
+   "description" (string),
+   "type" (enum["private", "community"]),
+   "users" ([_id]) 
+} 
+```
+
 ### Message
 
 Actions: CRUD
 - Messages have 2 types of owners: User and Group
 
+```
+{
+   "content" (string, media),
+   "content-type" (enum["text", "media"]),
+   "from" (_id), (this can be a user or group),
+   "to" (this can be a user or group),
+   "type" (enum["unicast", "broadcast"]),
+} 
+```
 
 ### Location
 
 Actions: CRUD
-- Locations have owners
+- Locations have owners`
+
+```
+{
+    "type": "Point",
+    "coordinates": [-73.856077, 40.848447],
+    "owner-type", (enum["asset", "community", "company", "user", "" ])
+    "owner-id" (_id)
+}
+
+```
 
 ### Asset
 
@@ -98,6 +168,11 @@ Endpoints:
 - Performs Authentication and Authorization
 - Based on user permission, will call the factory to perform 
 route actions
+
+### MessageHub
+
+- It uses the socket.io as well of as Redis Pub-sub to handle message relay and distribution
+- Is called by Gateway to direct messages to the clients
 
 
 ### Factory
