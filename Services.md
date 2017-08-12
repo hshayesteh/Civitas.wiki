@@ -75,6 +75,7 @@
 ### [Company]
 
 - Companies have locations
+- Companies have branches. The branch and the name should be unique
 - Companies can be created by representative (AR companies) or system generated
 (Police department)
 
@@ -83,6 +84,7 @@
 ```
 {
    "name" (string),
+   "branch" (string),
    "location-id" (_id),
    "type" (enum["rep", "sys"]),
    "representative" : ([_id]), ids of persons,
@@ -217,6 +219,7 @@ route actions
    "name" (string),
    "location-id" (_id),
    "addresses" : ([_id]) ,
+   "ar-companies" : ([_id]), optional - The _id of the companies 
    "phone-numbers" : ([_id])
    "images" : ([_id]), this is not an asset, rather the id of the image that we save
                        on the users device database,
