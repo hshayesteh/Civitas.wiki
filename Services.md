@@ -175,6 +175,8 @@ route actions
 **Actions**: CRUD
 - Messages have 2 types of owners: User and Group
 - only string\text content is save in the DB, the media is discarded
+
+**Model**
 ```
 {
    "content" (string, media),
@@ -233,6 +235,12 @@ route actions
    "type" (enum["personal", "business", "home"])
 } 
 ```
+
+
+### [Quick Cry]
+- notify: Will send messages to the interested parties (User's AR company and other AR companies in the vicinity)
+through the Message Hub
+
 
 ### [Registration]
 
