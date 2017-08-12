@@ -121,7 +121,7 @@ route actions
 
 **Actions**: CRUD
 - We have 2 types of groups, user's group and community groups
-- Groups have users
+- Groups have members
 
 **Model**
 
@@ -132,7 +132,7 @@ route actions
                        on the users device database,
    "description" (string),
    "type" (enum["private", "community"]),
-   "users" ([_id]) 
+   "members" ([_id]) the id of the users that are member
 } 
 ```
 
