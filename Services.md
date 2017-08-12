@@ -1,22 +1,3 @@
-### [Address]
-
-**Actions**: CRUD
-
-**Model**
-
-```
-{
-   "line 1" (string),
-   "line 2" (string),
-   "city" (string),
-   "province" (string),(optional)
-   "state" (string),(optional),
-   "country" (string),
-   "postal-code" (number)
-} 
-```
-
-
 ### [Asset]
 
 **Actions**: CRD
@@ -36,6 +17,7 @@
 
 ```
 
+
 ### [Chat]
 
 **Actions**: CRUD
@@ -53,6 +35,67 @@
 }
 
 ```
+
+
+### [Contact: Address]
+
+**Actions**: CRUD
+
+**Model**
+
+```
+{
+   "line 1" (string),
+   "line 2" (string),
+   "city" (string),
+   "province" (string),(optional)
+   "state" (string),(optional),
+   "country" (string),
+   "postal-code" (number)
+} 
+```
+
+
+### [Contact: Friends]
+**Actions**: CRUD
+
+**Model**
+
+```
+{
+   "user-id" (_id), the id of the user for which the contact is created
+   "friends" ([_id]), the user ids of the user's friends
+} 
+```
+
+### [Contact: Location]
+
+**Actions**: CRUD
+
+**Model**
+
+```
+{
+    "type": "Point",
+    "coordinates": [-73.856077, 40.848447],
+    "owner-type", (enum["asset", "community", "company"])
+    "owner-id" (_id)
+}
+```
+
+### [Contact: Phone Number]
+
+**Actions**: CRUD
+
+**Model**
+
+```
+{
+   "number" (string),
+   "type" (enum["personal", "business", "home"])
+} 
+```
+
 
 ### [Community]
 
@@ -95,27 +138,6 @@
 ```
 
 
-### [Contact]
-
-**Actions**: CRUD
-
-**Model**
-
-```
-{
-   "user-id" (_id), the id of the user for which the contact is created
-   "contacts" ([_id]), the user ids of the contacts
-} 
-```
-
-### [Entitlement]
-
-Endpoints:
-- Authorize
-- Authenticate
-- GetAllowedActions
-
-
 ### [Factory]
 
 - Is called by Gateway to perform actions
@@ -149,24 +171,6 @@ route actions
    "owner-id" (_id), the id of either user or community that created the group
    "members" ([_id]) the id of the users that are member
 } 
-```
-
-
-### [Location]
-
-**Actions**: CRUD
-- Locations have owners`
-
-**Model**
-
-```
-{
-    "type": "Point",
-    "coordinates": [-73.856077, 40.848447],
-    "owner-type", (enum["asset", "community", "company"])
-    "owner-id" (_id)
-}
-
 ```
 
 
@@ -219,20 +223,6 @@ route actions
    "name" (string),
    "addresses" : ([_id]),
    "phone-numbers" : ([_id])
-} 
-```
-
-
-### [Phone Number]
-
-**Actions**: CRUD
-
-**Model**
-
-```
-{
-   "number" (string),
-   "type" (enum["personal", "business", "home"])
 } 
 ```
 
