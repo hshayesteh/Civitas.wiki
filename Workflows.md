@@ -17,3 +17,8 @@ chats
 - If the user happen to open the chat screen while new messages are being retrieved, a progress indicator is displayed while a request is underway
 - Otherwise if new messages are found, an indicator of some sort will be displayed notifying the user of the new messages
 
+## User registration
+- User provides the necessary info including the location
+- A http request is sent to the Registration Service to register user and generate confirmation code
+- A http request is sent to the Registration Service to confirm user's registration
+
