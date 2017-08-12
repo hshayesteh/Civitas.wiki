@@ -133,7 +133,7 @@ route actions
 ### [Group]
 
 **Actions**: CRUD
-- We have 2 types of groups, user's group and community groups
+- We have 2 types of groups, private and community 
 - Groups have members
 
 **Model**
