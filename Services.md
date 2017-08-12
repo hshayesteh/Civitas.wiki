@@ -133,7 +133,7 @@ route actions
 ### [Group]
 
 **Actions**: CRUD
-- We have 2 types of groups, private and community 
+- We have 2 types of groups, user and community 
 - Groups have members
 
 **Model**
@@ -144,7 +144,8 @@ route actions
    "avatar-id" (_id), this is not an asset, rather the id of the image that we save
                        on the users device database,
    "description" (string),
-   "type" (enum["private", "community"]),
+   "type" (enum["user", "community"]),
+   "owner-id" (_id), the id of either user or community that created the group
    "members" ([_id]) the id of the users that are member
 } 
 ```
