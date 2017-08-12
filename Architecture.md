@@ -9,5 +9,5 @@ Ionic, Socket.io client, Redux (client-side persistence)
 NodeJs, Socket.io, Redis (Pub-Sub), 
 
 ### Notes:
-- Socket.io will stop working once we scale
-![](https://raw.githubusercontent.com/rajaraodv/redispubsub/master/pics/socketio1Instance.png)
+- Socket.io will stop working once we scale . Read [Solution](https://github.com/rajaraodv/redispubsub#socketio-and-sticky-sessions) for how we can fix it
+
