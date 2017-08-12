@@ -1,10 +1,10 @@
-## Frontend Stack
+# Frontend Stack
 
 Ionic, Socket.io client, Redux (client-side persistence)
 
 
 
-## Backend Stack
+# Backend Stack
 
 NodeJs, Socket.io, Redis (Pub-Sub), 
 
