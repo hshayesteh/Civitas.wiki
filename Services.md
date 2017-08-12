@@ -104,7 +104,7 @@
 ```
 {
    "user-id" (_id), the id of the user for which the contact is created
-   "contacts" ([_id]), the id of the user's contacts
+   "contacts" ([_id]), the user ids of the contacts
 } 
 ```
 
