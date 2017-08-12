@@ -1,0 +1,1 @@
+- How do we capture the location of the user at the time where a message is sent
