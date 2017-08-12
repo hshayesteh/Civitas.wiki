@@ -171,7 +171,7 @@ route actions
 ```
 
 
-### [MessageHub]
+### [Message Hub]
 
 - It uses the socket.io as well of as Redis Pub-sub to handle message relay and distribution
 - Is called by Gateway to direct messages to the clients
@@ -205,6 +205,11 @@ route actions
    "type" (enum["personal", "business", "home"])
 } 
 ```
+
+### [Registration]
+
+- Registers users
+- Confirms registration
 
 
 ### [User]
