@@ -174,7 +174,7 @@ route actions
 
 **Actions**: CRUD
 - Messages have 2 types of owners: User and Group
-
+- only string\text content is save in the DB, the media is discarded
 ```
 {
    "content" (string, media),
