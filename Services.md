@@ -36,6 +36,24 @@
 
 ```
 
+### [Chat]
+- This is a conversion that took place between 
+
+**Actions**: CRUD
+- Communities can have groups
+- Communities have location 
+- Communities have companies
+
+**Model**
+
+```
+{
+   "name" (string),
+   "location-id" (_id),
+   "groups"  ([_id]),
+   "companies" ([_id])
+} 
+```
 
 ### [Community]
 
