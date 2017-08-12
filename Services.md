@@ -1,3 +1,42 @@
+### [Address]
+
+**Actions**: CRUD
+
+**Model**
+
+```
+{
+   "line 1" (string),
+   "line 2" (string),
+   "city" (string),
+   "province" (string),(optional)
+   "state" (string),(optional),
+   "country" (string),
+   "postal-code" (number)
+} 
+```
+
+
+### [Asset]
+
+**Actions**: CRD
+- Assets belong to community
+- Assets have location, description and date
+- Assets have different types: image, video, audio
+
+**Model**
+
+```
+{
+    "type": (enum["image" , "video", "audio"]),
+    "location-id" (_id),
+    "owner-type", (enum["community"]),
+    "owner-id" (_id)
+}
+
+```
+
+
 ### [Community]
 
 **Actions**: CRUD
@@ -15,6 +54,7 @@
    "companies" ([_id])
 } 
 ```
+
 
 ### [Company]
 
@@ -35,36 +75,88 @@
 } 
 ```
 
-### [Address]
+
+### [Entitlement]
+
+Endpoints:
+- Authorize
+- Authenticate
+- GetAllowedActions
+
+
+### [Factory]
+
+- Is called by Gateway to perform actions
+- Calls the respective services to perform the route actions
+- Actions vary depending on what a route exposes
+
+
+### [Gateway]
+
+- All the application routes are exposed here
+- Performs Authentication and Authorization
+- Based on user permission, will call the factory to perform 
+route actions
+
+
+### [Group]
 
 **Actions**: CRUD
+- We have 2 types of groups, user's group and community groups
+- Groups have users
 
 **Model**
 
 ```
 {
-   "line 1" (string),
-   "line 2" (string),
-   "city" (string),
-   "province" (string),(optional)
-   "state" (string),(optional),
-   "country" (string),
-   "postal-code" (number)
+   "name" (string),
+   "avatar-id" (_id), this is not an asset, rather the id of the image that we save
+                       on the users device database,
+   "description" (string),
+   "type" (enum["private", "community"]),
+   "users" ([_id]) 
 } 
 ```
 
-### [Phone Number]
+
+### [Location]
 
 **Actions**: CRUD
+- Locations have owners`
 
 **Model**
 
 ```
 {
-   "number" (string),
-   "type" (enum["personal", "business", "home"])
+    "type": "Point",
+    "coordinates": [-73.856077, 40.848447],
+    "owner-type", (enum["asset", "community", "company"])
+    "owner-id" (_id)
+}
+
+```
+
+
+### [Message]
+
+**Actions**: CRUD
+- Messages have 2 types of owners: User and Group
+
+```
+{
+   "content" (string, media),
+   "content-type" (enum["text", "media"]),
+   "from" (_id), (this can be a user or group),
+   "to" (this can be a user or group),
+   "type" (enum["unicast", "broadcast"]),
 } 
 ```
+
+
+### [MessageHub]
+
+- It uses the socket.io as well of as Redis Pub-sub to handle message relay and distribution
+- Is called by Gateway to direct messages to the clients
 
 
 ### [Person]
@@ -82,6 +174,19 @@
 } 
 ```
 
+
+### [Phone Number]
+
+**Actions**: CRUD
+
+**Model**
+
+```
+{
+   "number" (string),
+   "type" (enum["personal", "business", "home"])
+} 
+```
 
 
 ### [User]
@@ -103,98 +208,7 @@
 } 
 ```
 
-### [Group]
-
-**Actions**: CRUD
-- We have 2 types of groups, user's group and community groups
-- Groups have users
-
-**Model**
-
-```
-{
-   "name" (string),
-   "avatar-id" (_id), this is not an asset, rather the id of the image that we save
-                       on the users device database,
-   "description" (string),
-   "type" (enum["private", "community"]),
-   "users" ([_id]) 
-} 
-```
-
-### [Message]
-
-**Actions**: CRUD
-- Messages have 2 types of owners: User and Group
-
-```
-{
-   "content" (string, media),
-   "content-type" (enum["text", "media"]),
-   "from" (_id), (this can be a user or group),
-   "to" (this can be a user or group),
-   "type" (enum["unicast", "broadcast"]),
-} 
-```
-
-### [Location]
-
-**Actions**: CRUD
-- Locations have owners`
-
-**Model**
-
-```
-{
-    "type": "Point",
-    "coordinates": [-73.856077, 40.848447],
-    "owner-type", (enum["asset", "community", "company"])
-    "owner-id" (_id)
-}
-
-```
-
-### [Asset]
-
-**Actions**: CRD
-- Assets belong to community
-- Assets have location, description and date
-- Assets have different types: image, video, audio
-
-**Model**
-
-```
-{
-    "type": (enum["image" , "video", "audio"]),
-    "location-id" (_id),
-    "owner-type", (enum["community"]),
-    "owner-id" (_id)
-}
-
-```
-
-### [Entitlement]
-
-Endpoints:
-- Authorize
-- Authenticate
-- GetAllowedActions
-
-### [Gateway]
-
-- All the application routes are exposed here
-- Performs Authentication and Authorization
-- Based on user permission, will call the factory to perform 
-route actions
-
-### [MessageHub]
-
-- It uses the socket.io as well of as Redis Pub-sub to handle message relay and distribution
-- Is called by Gateway to direct messages to the clients
 
 
-### [Factory]
 
-- Is called by Gateway to perform actions
-- Calls the respective services to perform the route actions
-- Actions vary depending on what a route exposes
+
