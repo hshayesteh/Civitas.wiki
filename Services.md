@@ -1,6 +1,6 @@
 ### [Asset Repository]
 
-- Look at Amazon S3 as an asset repository option
+- Look at storing the assets on Amazon S3 and only saving the Ids in Mongo
 
 **Actions**: CRD
 - Assets belong to community
