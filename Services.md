@@ -1,4 +1,6 @@
-### [Asset]
+### [Asset Repository]
+
+- Look at Amazon S3 as an asset repository option
 
 **Actions**: CRD
 - Assets belong to community
