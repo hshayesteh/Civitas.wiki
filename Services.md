@@ -211,6 +211,11 @@ route actions
 - Is called by Gateway to direct messages to the clients
 
 
+### [Nginx]
+
+- Our web server
+
+
 ### [Person]
 
 **Actions**: CRUD
