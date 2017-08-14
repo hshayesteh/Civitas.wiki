@@ -1,5 +1,3 @@
-#### How do we capture the location of the user at the time where a message is sent
-
 #### Using Redis Pub-Sub, how do we make sure a given message is only consumed once even if we have multiple subscriber?
 
 Imagine having two instances of Registration services running and you publish a register message,
@@ -8,3 +6,5 @@ Some fruit for thought (read this after you have read the above solution), we ca
 
 
 #### In Socket.io client's list, how do we tie a client to a user in our application? We need that if we want to send targeted multi or uni cast messages
+
+#### How do we capture the location of the user at the time where a message is sent
