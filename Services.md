@@ -47,6 +47,8 @@
 
 ```
 {
+   "owner-type", (enum["company", "person", "user"]),
+   "owner-id" (_id)
    "line 1" (string),
    "line 2" (string),
    "city" (string),
@@ -80,7 +82,7 @@
 {
     "type": "Point",
     "coordinates": [-73.856077, 40.848447],
-    "owner-type", (enum["asset", "community", "company"])
+    "owner-type", (enum["asset", "community", "company", "user"])
     "owner-id" (_id)
 }
 ```
@@ -94,7 +96,9 @@
 ```
 {
    "number" (string),
-   "type" (enum["personal", "business", "home"])
+   "type" (enum["personal", "business", "home"]),
+   "owner-type", (enum["company", "person", "user"]),
+   "owner-id" (_id)
 } 
 ```
 
@@ -140,14 +144,7 @@
 ```
 
 
-### [Factory]
-
-- Is called by Gateway to perform actions
-- Calls the respective services to perform the route actions
-- Actions vary depending on what a route exposes
-
-
-### [Gateway]
+### [Gateway\Factory]
 
 - All the application routes are exposed here
 - Performs Authentication and Authorization
