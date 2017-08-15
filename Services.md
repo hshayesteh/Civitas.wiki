@@ -55,7 +55,7 @@
    "province" (string),(optional)
    "state" (string),(optional),
    "country" (string),
-   "postal-code" (number)
+   "postal-code" (string)
 } 
 ```
 
@@ -278,6 +278,5 @@ through the Message Hub
    "avatar-id" : (_id) out of above images one will be used as avatar
 } 
 ```
-
 
 
