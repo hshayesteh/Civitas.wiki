@@ -1,4 +1,4 @@
-[https://res.cloudinary.com/doiauq0k5/image/upload/v1503160032/Architecture_gjhlsh.png](Architecture)
+[Architecture](https://res.cloudinary.com/doiauq0k5/image/upload/v1503160032/Architecture_gjhlsh.png)
 
 
 
