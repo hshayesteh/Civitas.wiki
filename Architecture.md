@@ -1,4 +1,4 @@
-[https://drive.google.com/file/d/0B1AXGbHk9bEjWndzWXNseHBqbmM/view](Architecture)
+[https://res.cloudinary.com/doiauq0k5/image/upload/v1503160032/Architecture_gjhlsh.png](Architecture)
 
 
 
