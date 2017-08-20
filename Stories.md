@@ -24,6 +24,7 @@ Civitas database
    1) Sends a special message to my AR company 
    2) Sends a help message to the other AR companies near me
    3) Sends a special message to my community chat group
+   4) Sends a help request to 5 closest users that in my area
 - As an AR company I need to be able to register on Civitas
 - As an AR company I need to access the community chat groups that I have been linked to
 - As an AR company I need to receive Quick Cry notification for my clients
