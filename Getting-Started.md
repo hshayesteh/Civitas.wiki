@@ -1,0 +1,24 @@
+## What you need
+
+- Nodejs
+- Npm (Node package manager)
+- Redis server
+- a clone of the Civitas repo
+
+## How to install 
+
+- First download and install all the dependencies
+- Then navigate to each services folder (gateway, user, ...) and run npm install (each service manages its own dependencies)
+- Run the redis server: `redis-server`
+- Run node index.js in each of the service's route folder:
+`\Civitas\server\gateway$ node index.js
+`\Civitas\server\user$ node index.js
+
+## How to contribute
+### Branches naming convention
+ - a branch name is made of 3 parts: 1)type(feature, bug-fix, hot-fix) 2) description 3)ticket number. Ex:
+  `feature-pub-sub-adapter-1`
+  `bug-fix-pub-sub-adapter-1`
+
+ 
+
