@@ -16,7 +16,7 @@ whatsapp message
 - As an app I need to be able to differentiate between a normal chat group and
 community chat group
 - As a user I need to only see the community chat groups that are in my neighborhood
-- As an I need to store every image that a user uploads in a chat group in my database
+- As an app I need to store every image that a user uploads in a chat group in my database
 along with its metadata (date, user, location)
 - As a user I should be able to search through all the images that are available in the 
 Civitas database
