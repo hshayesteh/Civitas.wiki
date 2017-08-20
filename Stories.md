@@ -2,11 +2,11 @@
 - As a user I should be able to send and receive uni-cast (private message) media (image, text, audio, video) messages
 - As a user I should be able to send and receive broadcast (group) media (image, text, audio, video) messages
 - As a user I need to be able to delete a message 
-- As a user I should be able to create and delete chat group
+- As a user I should be able to create and delete a chat group
 - As a user I should be able to leave a chat group
 - As a user I should be able to add/remove users to a chat group
 - As a user I should be able to mute/unmute a chat group or another user
-- As a user I need a need a contact list
+- As a user I need a contact list
 - As a user I need to be able to add and remove users to my contact list
 - As an app I need to be able to locate an active user
 - As an app, I should be able to see if a number from the users phone's contact
