@@ -11,8 +11,8 @@
 - Then navigate to each services folder (gateway, user, ...) and run npm install (each service manages its own dependencies)
 - Run the redis server: `redis-server`
 - Run node index.js in each of the service's route folder:
-`\Civitas\server\gateway$ node index.js
-`\Civitas\server\user$ node index.js
+`\Civitas\server\gateway$ node index.js`
+`\Civitas\server\user$ node index.js`
 
 ## How to contribute
 ### Branches naming convention
