@@ -19,6 +19,15 @@
  - a branch name is made of 3 parts: 1)type(feature, bug-fix, hot-fix) 2) description 3)ticket number. Ex:
   `feature-pub-sub-adapter-1`
   `bug-fix-pub-sub-adapter-1`
+### Commenting your code
+ - Make sure you include a brief commit header and description
+ - Add the ticket number to the bottom of the commit message. ex 
+ ```
+ Created the skeleton of pub sub adapter
 
+ The main class and main methods were added
+
+ #1
+
+ ```
  
-
