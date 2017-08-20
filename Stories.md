@@ -37,5 +37,5 @@ are in need of help and I might be able to service
 - As a user I need to be able to see the following additional info about a community group:
    1) Contact details of the AR groups active in the neighborhood
    2) Emergency numbers: Police, Ambulance, ER, Fire department
-- An an app I need allow emergency services to be registered along with their geospatial information
+- An an app I need to allow emergency services to be registered along with their geospatial information
 
