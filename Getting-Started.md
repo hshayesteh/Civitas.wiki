@@ -30,4 +30,10 @@
  #1
 
  ```
+
+## Creating a PR
+- Your PR should always be based off of the `development` branch
+
+## Merging a PR
+- Each PR should at least be reviewed and tested by one other developer before it can be merged
  
