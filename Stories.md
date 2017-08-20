@@ -21,9 +21,9 @@ along with its metadata (date, user, location)
 - As a user I should be able to search through all the images that are available in the 
 Civitas database
 - As a user I need a Quick Cry button that: 
-1) Sends a special message to my AR company 
-2) Sends a help message to the other AR companies near me
-3) Sends a special message to my community chat group
+   1) Sends a special message to my AR company 
+   2) Sends a help message to the other AR companies near me
+   3) Sends a special message to my community chat group
 - As an AR company I need to be able to register on Civitas
 - As an AR company I need to access the community chat groups that I have been linked to
 - As an AR company I need to receive Quick Cry notification for my clients
@@ -31,8 +31,8 @@ Civitas database
 are in need of help and I might be able to service
 
 - As a user I need to be able to see the following info about a group:
-1) all members
-2) admin
+   1) all members
+   2) admin
 - As a user I need to be able to see the following additional info about a community group:
 1) Contact details of the AR groups active in the neighborhood
 2) Emergency numbers: Police, Ambulance, ER, Fire department
