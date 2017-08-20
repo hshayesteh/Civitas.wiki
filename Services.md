@@ -16,7 +16,6 @@
     "owner-type", (enum["community"]),
     "owner-id" (_id)
 }
-
 ```
 
 
