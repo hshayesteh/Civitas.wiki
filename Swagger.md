@@ -1,5 +1,5 @@
 ```
----
+
 swagger: "2.0"
 info:
   description: "Gateway to Civitas"
