@@ -3,6 +3,7 @@
 - Nodejs
 - Npm (Node package manager)
 - Redis server
+- MongoDB
 - a clone of the Civitas repo
 
 ## How to install 
