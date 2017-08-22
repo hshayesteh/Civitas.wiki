@@ -12,6 +12,8 @@
 - Navigate to `server` folder and run npm install
 - Then navigate to each services folder (gateway, user, ...) and run npm install (each service manages its own dependencies)
 - Run the redis server: `redis-server`
+- Before you run the services, you should create the application log files for each service: 
+`/var/log/civitas/gateway/application.log` and `/var/log/civitas/user/application.log`. Make sure your user is the owner of those files and not root. If you are using a different environment other than linux, change the log path for all the services (gateway, user, ...) to point to your desired location. The way you do this is that from `config/default.js` you copy the `logging` config over to `config/development.js` and change the `filename` to point to your location
 - Run node index.js in each of the service's route folder:
 `\Civitas\server\gateway$ node index.js`
 `\Civitas\server\user$ node index.js`
