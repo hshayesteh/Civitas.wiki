@@ -9,6 +9,7 @@
 ## How to install 
 
 - First download and install all the dependencies
+- Navigate to `server` folder and run npm install
 - Then navigate to each services folder (gateway, user, ...) and run npm install (each service manages its own dependencies)
 - Run the redis server: `redis-server`
 - Run node index.js in each of the service's route folder:
