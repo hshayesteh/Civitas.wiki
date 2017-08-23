@@ -266,12 +266,13 @@ through the Message Hub
 
 ```
 {
-   "name" (string),
+   "firstname" (string),
+   "lastname" (string),
+   "email" (string),
    "status" (enum["active", "inactive"]),
    "location-id" (_id),
-   "addresses" : ([_id]) ,
    "ar-companies" : ([_id]), optional - The _id of the companies 
-   "phone-numbers" : ([_id])
+   "phone-number" : (_id)
    "images" : ([_id]), this is not an asset, rather the id of the image that we save
                        on the users device database,
    "avatar-id" : (_id) out of above images one will be used as avatar
