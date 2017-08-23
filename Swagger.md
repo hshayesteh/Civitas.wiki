@@ -109,7 +109,7 @@ paths:
         required: true
         type: "string"
       - in: "body"
-        name: "note"
+        name: "user"
         description: "The user entity details"
         required: true
         schema:
