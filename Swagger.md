@@ -109,11 +109,11 @@ paths:
         required: true
         type: "string"
       - in: "body"
-        name: "user"
+        name: "note"
         description: "The user entity details"
         required: true
         schema:
-          $ref: "#/definitions/userRequest"
+          $ref: "#/definitions/userUpdateRequest"
       responses:
         201:
           description: "success response that the user has been added"
@@ -258,7 +258,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "ContactController"
-      
+
   /user/{id}/confirm-registration:
     post:
       tags:
@@ -362,7 +362,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "UserController"
-            
+
   /status:
     get:
       tags:
@@ -389,7 +389,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "StatusController"
-      
+
 definitions:
   userRequest:
     type: "object"
@@ -418,9 +418,7 @@ definitions:
         maxLength: 128
         description: "The email of the user"
       address:
-        type: "string"
-        maxLength: 128
-        description: "The lastname of the user"        
+        $ref: "#/definitions/addressRequest"
       ar-companies:
         type: "array"
         items:
@@ -432,11 +430,11 @@ definitions:
         items:
           type: "string"
           format: "uuid"
-        description: "The ids of the images on user's phone that are linked to his or her profile"                    
+        description: "The ids of the images on user's phone that are linked to his or her profile"
       avatar-id:
         type: "string"
         format: "uuid"
-        description: "The id of user's avatar image"      
+        description: "The id of user's avatar image"
 
   userResponse:
     type: "object"
@@ -465,9 +463,7 @@ definitions:
         maxLength: 128
         description: "The email of the user"
       address:
-        type: "string"
-        maxLength: 128
-        description: "The lastname of the user"        
+        $ref: "#/definitions/addressResponse"
       ar-companies:
         type: "array"
         items:
@@ -479,21 +475,18 @@ definitions:
         items:
           type: "string"
           format: "uuid"
-        description: "The ids of the images on user's phone that are linked to his or her profile"                    
+        description: "The ids of the images on user's phone that are linked to his or her profile"
       avatar-id:
         type: "string"
         format: "uuid"
-        description: "The id of user's avatar image" 
+        description: "The id of user's avatar image"
       status:
         type: "string"
         enum: ["active", "inactive"]
         description: "The firstname of the user"
+        
   userUpdateRequest:
     type: "object"
-    required:
-    - "firstname"
-    - "lastname"
-    - "cellnumber"
     properties:
       firstname:
         type: "string"
@@ -503,11 +496,6 @@ definitions:
         type: "string"
         maxLength: 128
         description: "The lastname of the user"
-      cellnumber:
-        type: "string"
-        pattern: "^0((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
-        maxLength: 128
-        description: "The user's contact's number"
       email:
         type: "string"
         format: "email"
@@ -515,9 +503,7 @@ definitions:
         maxLength: 128
         description: "The email of the user"
       address:
-        type: "string"
-        maxLength: 128
-        description: "The lastname of the user"
+        $ref: "#/definitions/addressRequest"
       ar-companies:
         type: "array"
         items:
@@ -557,8 +543,8 @@ definitions:
         description: "The user's contact's number"
       user-id:
         type: "string"
-        description: "The id of the user"    
-        
+        description: "The id of the user"
+
   userRegistrationConfirmationRequest:
     type: "object"
     required:
@@ -579,8 +565,8 @@ definitions:
         description: "The user's registration confirmation code"
       user-id:
         type: "string"
-        description: "The id of the user" 
-        
+        description: "The id of the user"
+
   inviteUserRequest:
     type: "object"
     required:
@@ -603,7 +589,81 @@ definitions:
         description: "The invited user's contact number"
       user-id:
         type: "string"
-        description: "The id of the user" 
+        description: "The id of the user"
+
+  addressRequest:
+    type: "object"
+    required:
+    - "line1"
+    - "city"
+    - "country"
+    - "postal-code"
+    properties:
+      line1:
+        type: "string"
+        maxLength: 128
+        description: "The first line of address"
+      line2:
+        type: "string"
+        maxLength: 128
+        description: "The second line of address"
+      city:
+        type: "string"
+        maxLength: 128
+        description: "The city"
+      state:
+        type: "string"
+        maxLength: 128
+        description: "The state"
+      province:
+        type: "string"
+        maxLength: 128
+        description: "The province"
+      country:
+        type: "string"
+        maxLength: 128
+        description: "The country"
+      postal-code:
+        type: "string"
+        maxLength: 128
+        description: "The postal code"
+
+  addressResponse:
+    type: "object"
+    required:
+    - "line1"
+    - "city"
+    - "country"
+    - "postal-code"
+    properties:
+      line1:
+        type: "string"
+        maxLength: 128
+        description: "The first line of address"
+      line2:
+        type: "string"
+        maxLength: 128
+        description: "The second line of address"
+      city:
+        type: "string"
+        maxLength: 128
+        description: "The city"
+      state:
+        type: "string"
+        maxLength: 128
+        description: "The state"
+      province:
+        type: "string"
+        maxLength: 128
+        description: "The province"
+      country:
+        type: "string"
+        maxLength: 128
+        description: "The country"
+      postal-code:
+        type: "string"
+        maxLength: 128
+        description: "The postal code"
         
   serverStatusResponse:
     type: "object"
