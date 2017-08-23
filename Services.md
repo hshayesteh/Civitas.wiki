@@ -4,7 +4,6 @@
 
 **Actions**: CRD
 - Assets belong to community
-- Assets have location, description and date
 - Assets have different types: image, video, audio
 
 **Model**
@@ -12,7 +11,7 @@
 ```
 {
     "type": (enum["image" , "video", "audio"]),
-    "location-id" (_id),
+    "address-id" (_id),
     "owner-type", (enum["community"]),
     "owner-id" (_id)
 }
@@ -81,8 +80,7 @@
 {
     "type": "Point",
     "coordinates": [-73.856077, 40.848447],
-    "owner-type", (enum["asset", "community", "company", "user"])
-    "owner-id" (_id)
+    "address-id" (_id)
 }
 ```
 
@@ -106,7 +104,6 @@
 
 **Actions**: CRUD
 - Communities can have groups
-- Communities have location 
 - Communities have companies
 
 **Model**
@@ -114,7 +111,7 @@
 ```
 {
    "name" (string),
-   "location-id" (_id),
+   "address-id" (_id),
    "groups"  ([_id]),
    "companies" ([_id])
 } 
@@ -123,7 +120,6 @@
 
 ### [Company]
 
-- Companies have locations
 - Companies have branches. The branch and the name should be unique
 - Companies can be created by representative (AR companies) or system generated
 (Police department)
@@ -134,7 +130,6 @@
 {
    "name" (string),
    "branch" (string),
-   "location-id" (_id),
    "type" (enum["rep", "sys"]),
    "representative" : ([_id]), ids of persons,
    "addresses" : ([_id]) ,
@@ -260,7 +255,6 @@ through the Message Hub
 ### [User]
 
 **Actions**: CRUD
-- Users have location
 
 **Model**
 
@@ -270,7 +264,7 @@ through the Message Hub
    "lastname" (string),
    "email" (string),
    "status" (enum["active", "inactive"]),
-   "location-id" (_id),
+   "address-id" (_id),
    "ar-companies" : ([_id]), optional - The _id of the companies 
    "phone-number" : (_id)
    "images" : ([_id]), this is not an asset, rather the id of the image that we save
