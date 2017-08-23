@@ -394,20 +394,100 @@ definitions:
   userRequest:
     type: "object"
     required:
-    - "name"
+    - "firstname"
+    - "lastname"
+    - "cellnumber"
     properties:
-      name:
+      firstname:
         type: "string"
-        description: "The name of the user"
+        maxLength: 128
+        description: "The firstname of the user"
+      lastname:
+        type: "string"
+        maxLength: 128
+        description: "The lastname of the user"
+      cellnumber:
+        type: "string"
+        pattern: "^0((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
+        maxLength: 128
+        description: "The user's contact's number"
+      email:
+        type: "string"
+        format: "email"
+        minLength: 6
+        maxLength: 128
+        description: "The email of the user"
+      address:
+        type: "string"
+        maxLength: 128
+        description: "The lastname of the user"        
+      ar-companies:
+        type: "array"
+        items:
+          type: "string"
+          format: "uuid"
+        description: "The ids of the AR companies that service the user"
+      images:
+        type: "array"
+        items:
+          type: "string"
+          format: "uuid"
+        description: "The ids of the images on user's phone that are linked to his or her profile"                    
+      avatar-id:
+        type: "string"
+        format: "uuid"
+        description: "The id of user's avatar image"      
 
   userResponse:
     type: "object"
     required:
-    - "name"
+    - "firstname"
+    - "lastname"
+    - "cellnumber"
     properties:
-      name:
+      firstname:
         type: "string"
-        description: "The name of the user"
+        maxLength: 128
+        description: "The firstname of the user"
+      lastname:
+        type: "string"
+        maxLength: 128
+        description: "The lastname of the user"
+      cellnumber:
+        type: "string"
+        pattern: "^0((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
+        maxLength: 128
+        description: "The user's contact's number"
+      email:
+        type: "string"
+        format: "email"
+        minLength: 6
+        maxLength: 128
+        description: "The email of the user"
+      address:
+        type: "string"
+        maxLength: 128
+        description: "The lastname of the user"        
+      ar-companies:
+        type: "array"
+        items:
+          type: "string"
+          format: "uuid"
+        description: "The ids of the AR companies that service the user"
+      images:
+        type: "array"
+        items:
+          type: "string"
+          format: "uuid"
+        description: "The ids of the images on user's phone that are linked to his or her profile"                    
+      avatar-id:
+        type: "string"
+        format: "uuid"
+        description: "The id of user's avatar image" 
+      status:
+        type: "string"
+        enum: ["active", "inactive"]
+        description: "The firstname of the user"
         
   contactRequest:
     type: "object"
@@ -416,6 +496,8 @@ definitions:
     properties:
       number:
         type: "string"
+        pattern: "^0((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
+        maxLength: 128
         description: "The user's contact's number"
 
   contactResponse:
@@ -460,6 +542,8 @@ definitions:
     properties:
       number:
         type: "string"
+        pattern: "^0((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
+        maxLength: 128
         description: "The invited user's contact number"
 
   inviteUserResponse:
