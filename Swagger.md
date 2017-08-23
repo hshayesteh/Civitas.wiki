@@ -258,10 +258,11 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "ContactController"
+      
   /user/{id}/confirm-registration:
     post:
       tags:
-      - "user  registration"
+      - "user registration"
       description: "Confirms a user's registration"
       operationId: "confrimRegistration"
       consumes:
@@ -275,13 +276,13 @@ paths:
         required: true
         type: "string"
       - in: "body"
-        name: "registertion details"
+        name: "register"
         description: "The user registration details"
         required: true
         schema:
           $ref: "#/definitions/userRegistrationConfirmationRequest"
       responses:
-        201:
+        200:
           description: "success response that the user's registeration has been confirmed"
           schema:
             $ref: "#/definitions/userRegistrationConfirmationResponse"
@@ -309,7 +310,59 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "UserController"
-      
+
+  /user/{id}/invite-user:
+    post:
+      tags:
+      - "invite user"
+      description: "Allows user to invite another user"
+      operationId: "inviteUser"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - in: "path"
+        name: "id"
+        description: "The id of user"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "invite"
+        description: "The user invitation details"
+        required: true
+        schema:
+          $ref: "#/definitions/inviteUserRequest"
+      responses:
+        200:
+          description: "success response that the user's invitation has been sent"
+          schema:
+            $ref: "#/definitions/inviteUserResponse"
+        400:
+          description: "Validation Error. Usually caused by a missing or invalid parameter."
+          schema:
+            $ref: "#/definitions/validationErrorModel"
+        405:
+          description: "Method not supported Error. Returned if an unsupported http\
+            \ method is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        406:
+          description: "Content type not supported Error. Returned if an unsupported\
+            \ content type is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        413:
+          description: "Message content too big. Returned if the entity body's size\
+            \ is over the allowed limit."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        default:
+          description: "unexpected error"
+          schema:
+            $ref: "#/definitions/serverErrorModel"
+      x-swagger-router-controller: "UserController"
+            
   /status:
     get:
       tags:
@@ -400,6 +453,28 @@ definitions:
         type: "string"
         description: "The id of the user" 
         
+  inviteUserRequest:
+    type: "object"
+    required:
+    - "number"
+    properties:
+      number:
+        type: "string"
+        description: "The invited user's contact number"
+
+  inviteUserResponse:
+    type: "object"
+    required:
+    - "number"
+    - "user-id"
+    properties:
+      number:
+        type: "string"
+        description: "The invited user's contact number"
+      user-id:
+        type: "string"
+        description: "The id of the user" 
+        
   serverStatusResponse:
     type: "object"
     required:
@@ -463,5 +538,4 @@ definitions:
           type: "string"
       description:
         type: "string"
-
 ```
