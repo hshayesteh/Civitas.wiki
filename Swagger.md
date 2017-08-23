@@ -1,5 +1,4 @@
 ```
-
 swagger: "2.0"
 info:
   description: "Gateway to Civitas"
@@ -212,7 +211,7 @@ paths:
     post:
       tags:
       - "user contacts"
-      description: "Creates a contact for user user"
+      description: "Creates a contact for the user"
       operationId: "createContact"
       consumes:
       - "application/json"
@@ -259,7 +258,58 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "ContactController"
-  
+  /user/{id}/confirm-registration:
+    post:
+      tags:
+      - "user  registration"
+      description: "Confirms a user's registration"
+      operationId: "confrimRegistration"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - in: "path"
+        name: "id"
+        description: "The id of user"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "registertion details"
+        description: "The user registration details"
+        required: true
+        schema:
+          $ref: "#/definitions/userRegistrationConfirmationRequest"
+      responses:
+        201:
+          description: "success response that the user's registeration has been confirmed"
+          schema:
+            $ref: "#/definitions/userRegistrationConfirmationResponse"
+        400:
+          description: "Validation Error. Usually caused by a missing or invalid parameter."
+          schema:
+            $ref: "#/definitions/validationErrorModel"
+        405:
+          description: "Method not supported Error. Returned if an unsupported http\
+            \ method is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        406:
+          description: "Content type not supported Error. Returned if an unsupported\
+            \ content type is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        413:
+          description: "Message content too big. Returned if the entity body's size\
+            \ is over the allowed limit."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        default:
+          description: "unexpected error"
+          schema:
+            $ref: "#/definitions/serverErrorModel"
+      x-swagger-router-controller: "UserController"
+      
   /status:
     get:
       tags:
@@ -286,6 +336,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "StatusController"
+      
 definitions:
   userRequest:
     type: "object"
@@ -304,6 +355,7 @@ definitions:
       name:
         type: "string"
         description: "The name of the user"
+        
   contactRequest:
     type: "object"
     required:
@@ -324,7 +376,29 @@ definitions:
         description: "The user's contact's number"
       user-id:
         type: "string"
-        description: "The id of the user"        
+        description: "The id of the user"    
+        
+  userRegistrationConfirmationRequest:
+    type: "object"
+    required:
+    - "code"
+    properties:
+      code:
+        type: "string"
+        description: "The user's registration confirmation code"
+
+  userRegistrationConfirmationResponse:
+    type: "object"
+    required:
+    - "code"
+    - "user-id"
+    properties:
+      code:
+        type: "string"
+        description: "The user's registration confirmation code"
+      user-id:
+        type: "string"
+        description: "The id of the user" 
         
   serverStatusResponse:
     type: "object"
@@ -389,6 +463,5 @@ definitions:
           type: "string"
       description:
         type: "string"
-
 
 ```
