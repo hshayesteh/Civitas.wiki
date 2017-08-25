@@ -1,10 +1,3 @@
-
-
-
-
-
-
-
 ### [Asset Repository Service]
 - Handles operations related to `Asset` entity 
 - Look at storing the assets on Amazon S3 and only saving the Ids in Mongo
@@ -25,10 +18,11 @@
 ```
 
 
+
 ### [Chat  Service]
 - Handles operations related to `Chat` and `Message` entites 
 
-#### Chat
+#### [Chat]
 **Actions**: CRUD
 
 **Model**
@@ -44,7 +38,8 @@
 }
 
 ```
-#### Message
+
+#### [Message]
 
 **Actions**: CRUD
 - Messages have 2 types of owners: User and Group
@@ -80,7 +75,7 @@
 
 - Handles operations related to `Address` and `Location` and `Phone number` entites 
 
-#### Address
+#### [Address]
 
 **Actions**: CRUD
 
@@ -101,7 +96,7 @@
 ```
 
 
-#### Location
+#### [Location]
 
 **Actions**: CRUD
 
@@ -115,7 +110,7 @@
 }
 ```
 
-#### Phone Number
+#### [Phone Number]
 
 **Actions**: CRUD
 
@@ -260,7 +255,7 @@ through the Message Hub
 ### [User]
 - Handles operations related to `User` and `Friend` entity
 
-#### User
+#### [User]
 
 **Actions**: CRUD
 
@@ -281,7 +276,7 @@ through the Message Hub
 } 
 ```
 
-#### Friend
+#### [Friend]
 
 **Actions**: CRUD
 
