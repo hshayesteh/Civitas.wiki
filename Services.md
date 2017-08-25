@@ -11,9 +11,9 @@
 ```
 {
     "type": (enum["image" , "video", "audio"]),
-    "address-id" (_id),
-    "owner-type", (enum["community"]),
-    "owner-id" (_id)
+    "addressId" (_id),
+    "ownerType", (enum["community"]),
+    "ownerId" (_id)
 }
 ```
 
@@ -31,8 +31,8 @@
 {
    "type" : (enum["direct", "group"]),
    "status" : (enum["mute", "unmute"]),
-   "owner-id" (_id) it will either a user or a group id
-   "message-lane" ([_id]) This is a stack where the new messages are added on top. We need to have some sort of 
+   "ownerId" (_id) it will either a user or a group id
+   "messageLane" ([_id]) This is a stack where the new messages are added on top. We need to have some sort of 
                       data retention policy for the messages,
    "participants" ([_id]) the id of the users that participate in the chat
 }
@@ -83,15 +83,15 @@
 
 ```
 {
-   "owner-type", (enum["company", "person", "user"]),
-   "owner-id" (_id)
-   "line 1" (string),
-   "line 2" (string),
+   "ownerType", (enum["company", "person", "user"]),
+   "ownerId" (_id)
+   "line1" (string),
+   "line2" (string),
    "city" (string),
    "province" (string),(optional)
    "state" (string),(optional),
    "country" (string),
-   "postal-code" (string)
+   "postalCode" (string)
 } 
 ```
 
@@ -106,7 +106,7 @@
 {
     "type": "Point",
     "coordinates": [-73.856077, 40.848447],
-    "address-id" (_id)
+    "addressId" (_id)
 }
 ```
 
@@ -120,8 +120,8 @@
 {
    "number" (string),
    "type" (enum["personal", "business", "home"]),
-   "owner-type", (enum["company", "person", "user"]),
-   "owner-id" (_id)
+   "ownerType", (enum["company", "person", "user"]),
+   "ownerId" (_id)
 } 
 ```
 
@@ -138,7 +138,7 @@
 ```
 {
    "name" (string),
-   "address-id" (_id),
+   "addressId" (_id),
    "groups"  ([_id]),
    "companies" ([_id])
 } 
@@ -161,7 +161,7 @@
    "type" (enum["rep", "sys"]),
    "representative" : ([_id]), ids of persons,
    "addresses" : ([_id]) ,
-   "phone-numbers" : ([_id])
+   "phoneNumbers" : ([_id])
 } 
 ```
 
@@ -186,11 +186,11 @@ route actions
 ```
 {
    "name" (string),
-   "avatar-id" (_id), this is not an asset, rather the id of the image that we save
+   "avatarId" (_id), this is not an asset, rather the id of the image that we save
                        on the users device database,
    "description" (string),
    "type" (enum["user", "community"]),
-   "owner-id" (_id), the id of either user or community that created the group
+   "ownerId" (_id), the id of either user or community that created the group
    "members" ([_id]) the id of the users that are member
 } 
 ```
@@ -220,7 +220,7 @@ route actions
 {
    "name" (string),
    "addresses" : ([_id]),
-   "phone-numbers" : ([_id])
+   "phoneNumbers" : ([_id])
 } 
 ```
 
@@ -247,15 +247,13 @@ through the Message Hub
 
 ```
 {
-   "user-id" (_id),
+   "userId" (_id),
    "code" (string)
 } 
 ```
 
 ### [User]
-- Handles operations related to `User` and `Friend` entity
-
-#### [User]
+- Handles operations related to `User` entity
 
 **Actions**: CRUD
 
@@ -263,28 +261,16 @@ through the Message Hub
 
 ```
 {
-   "firstname" (string),
-   "lastname" (string),
+   "firstName" (string),
+   "lastName" (string),
    "email" (string),
    "status" (enum["active", "inactive"]),
-   "address-id" (_id),
-   "ar-companies" : ([_id]), optional - The _id of the companies 
-   "phone-number" : (_id)
+   "addressId" (_id),
+   "arCompanies" : ([_id]), optional - The _id of the companies 
+   "phoneNumber" : (_id)
    "images" : ([_id]), this is not an asset, rather the id of the image that we save
                        on the users device database,
-   "avatar-id" : (_id) out of above images one will be used as avatar
-} 
-```
-
-#### [Friend]
-
-**Actions**: CRUD
-
-**Model**
-
-```
-{
-   "user-id" (_id), the id of the user for which the contact is created
-   "friends" ([_id]), the user ids of the user's friends
+   "avatarId" : (_id) out of above images one will be used as avatar,
+   "friends" : the user ids of the user's friends
 } 
 ```
