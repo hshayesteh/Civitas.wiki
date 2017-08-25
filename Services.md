@@ -1,5 +1,12 @@
-### [Asset Repository]
 
+
+
+
+
+
+
+### [Asset Repository Service]
+- Handles operations related to `Asset` entity 
 - Look at storing the assets on Amazon S3 and only saving the Ids in Mongo
 
 **Actions**: CRD
@@ -18,8 +25,10 @@
 ```
 
 
-### [Chat]
+### [Chat  Service]
+- Handles operations related to `Chat` and `Message` entites 
 
+#### Chat
 **Actions**: CRUD
 
 **Model**
@@ -35,139 +44,7 @@
 }
 
 ```
-
-
-### [Contact: Address]
-
-**Actions**: CRUD
-
-**Model**
-
-```
-{
-   "owner-type", (enum["company", "person", "user"]),
-   "owner-id" (_id)
-   "line 1" (string),
-   "line 2" (string),
-   "city" (string),
-   "province" (string),(optional)
-   "state" (string),(optional),
-   "country" (string),
-   "postal-code" (string)
-} 
-```
-
-
-### [Contact: Friends]
-**Actions**: CRUD
-
-**Model**
-
-```
-{
-   "user-id" (_id), the id of the user for which the contact is created
-   "friends" ([_id]), the user ids of the user's friends
-} 
-```
-
-### [Contact: Location]
-
-**Actions**: CRUD
-
-**Model**
-
-```
-{
-    "type": "Point",
-    "coordinates": [-73.856077, 40.848447],
-    "address-id" (_id)
-}
-```
-
-### [Contact: Phone Number]
-
-**Actions**: CRUD
-
-**Model**
-
-```
-{
-   "number" (string),
-   "type" (enum["personal", "business", "home"]),
-   "owner-type", (enum["company", "person", "user"]),
-   "owner-id" (_id)
-} 
-```
-
-
-### [Community]
-
-**Actions**: CRUD
-- Communities can have groups
-- Communities have companies
-
-**Model**
-
-```
-{
-   "name" (string),
-   "address-id" (_id),
-   "groups"  ([_id]),
-   "companies" ([_id])
-} 
-```
-
-
-### [Company]
-
-- Companies have branches. The branch and the name should be unique
-- Companies can be created by representative (AR companies) or system generated
-(Police department)
-
-**Model**
-
-```
-{
-   "name" (string),
-   "branch" (string),
-   "type" (enum["rep", "sys"]),
-   "representative" : ([_id]), ids of persons,
-   "addresses" : ([_id]) ,
-   "phone-numbers" : ([_id])
-} 
-```
-
-
-### [Gateway\Factory]
-
-- All the application routes are exposed here
-- Performs Authentication and Authorization
-- Based on user permission, will call the factory to perform 
-route actions
-
-
-### [Group]
-
-**Actions**: CRUD
-- We have 2 types of groups, user and community 
-- Groups have members
-
-**Model**
-
-```
-{
-   "name" (string),
-   "avatar-id" (_id), this is not an asset, rather the id of the image that we save
-                       on the users device database,
-   "description" (string),
-   "type" (enum["user", "community"]),
-   "owner-id" (_id), the id of either user or community that created the group
-   "members" ([_id]) the id of the users that are member
-} 
-```
-
-
-### [Message]
+#### Message
 
 **Actions**: CRUD
 - Messages have 2 types of owners: User and Group
@@ -198,6 +75,133 @@ route actions
 ```read```: Means that message was read by the client
 
 
+
+### [Contact Service]
+
+- Handles operations related to `Address` and `Location` and `Phone number` entites 
+
+#### Address
+
+**Actions**: CRUD
+
+**Model**
+
+```
+{
+   "owner-type", (enum["company", "person", "user"]),
+   "owner-id" (_id)
+   "line 1" (string),
+   "line 2" (string),
+   "city" (string),
+   "province" (string),(optional)
+   "state" (string),(optional),
+   "country" (string),
+   "postal-code" (string)
+} 
+```
+
+
+#### Location
+
+**Actions**: CRUD
+
+**Model**
+
+```
+{
+    "type": "Point",
+    "coordinates": [-73.856077, 40.848447],
+    "address-id" (_id)
+}
+```
+
+#### Phone Number
+
+**Actions**: CRUD
+
+**Model**
+
+```
+{
+   "number" (string),
+   "type" (enum["personal", "business", "home"]),
+   "owner-type", (enum["company", "person", "user"]),
+   "owner-id" (_id)
+} 
+```
+
+
+### [Community]
+- Handles operations related to `Community` entity
+
+**Actions**: CRUD
+- Communities can have groups
+- Communities have companies
+
+**Model**
+
+```
+{
+   "name" (string),
+   "address-id" (_id),
+   "groups"  ([_id]),
+   "companies" ([_id])
+} 
+```
+
+
+### [Company]
+- Handles operations related to `Company` entity
+
+- Companies have branches. The branch and the name should be unique
+- Companies can be created by representative (AR companies) or system generated
+(Police department)
+
+**Model**
+
+```
+{
+   "name" (string),
+   "branch" (string),
+   "type" (enum["rep", "sys"]),
+   "representative" : ([_id]), ids of persons,
+   "addresses" : ([_id]) ,
+   "phone-numbers" : ([_id])
+} 
+```
+
+
+### [Gateway\Factory]
+
+- All the application routes are exposed here
+- Performs Authentication and Authorization
+- Based on user permission, will call the factory to perform 
+route actions
+
+
+### [Group]
+- Handles operations related to `Group` entity
+
+**Actions**: CRUD
+- We have 2 types of groups, user and community 
+- Groups have members
+
+**Model**
+
+```
+{
+   "name" (string),
+   "avatar-id" (_id), this is not an asset, rather the id of the image that we save
+                       on the users device database,
+   "description" (string),
+   "type" (enum["user", "community"]),
+   "owner-id" (_id), the id of either user or community that created the group
+   "members" ([_id]) the id of the users that are member
+} 
+```
+
+
+
 ### [Message Hub]
 
 - It uses the socket.io as well of as Redis Pub-sub to handle message relay and distribution
@@ -210,6 +214,7 @@ route actions
 
 
 ### [Person]
+- Handles operations related to `Person` entity
 
 **Actions**: CRUD
 - Persons are just random individuals that are used for different purposes
@@ -253,6 +258,9 @@ through the Message Hub
 ```
 
 ### [User]
+- Handles operations related to `User` and `Friend` entity
+
+#### User
 
 **Actions**: CRUD
 
@@ -273,4 +281,15 @@ through the Message Hub
 } 
 ```
 
+#### Friend
 
+**Actions**: CRUD
+
+**Model**
+
+```
+{
+   "user-id" (_id), the id of the user for which the contact is created
+   "friends" ([_id]), the user ids of the user's friends
+} 
+```
