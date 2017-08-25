@@ -317,7 +317,7 @@ paths:
     post:
       tags:
       - "user registration"
-      description: "Confirms a user's registration"
+      description: "Confirms a registration"
       operationId: "confrimRegistration"
       consumes:
       - "application/json"
@@ -332,7 +332,7 @@ paths:
           $ref: "#/definitions/confirmRegistrationRequest"
       responses:
         200:
-          description: "success response that the user's registeration has been confirmed"
+          description: "success response that the registration has been confirmed"
           schema:
             $ref: "#/definitions/confirmRegistrationResponse"
         400:
