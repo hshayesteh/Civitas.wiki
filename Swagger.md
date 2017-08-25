@@ -259,57 +259,7 @@ paths:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "ContactController"
 
-  /user/{id}/confirm-registration:
-    post:
-      tags:
-      - "user registration"
-      description: "Confirms a user's registration"
-      operationId: "confrimRegistration"
-      consumes:
-      - "application/json"
-      produces:
-      - "application/json"
-      parameters:
-      - in: "path"
-        name: "id"
-        description: "The id of user"
-        required: true
-        type: "string"
-      - in: "body"
-        name: "register"
-        description: "The user registration details"
-        required: true
-        schema:
-          $ref: "#/definitions/userRegistrationConfirmationRequest"
-      responses:
-        200:
-          description: "success response that the user's registeration has been confirmed"
-          schema:
-            $ref: "#/definitions/userRegistrationConfirmationResponse"
-        400:
-          description: "Validation Error. Usually caused by a missing or invalid parameter."
-          schema:
-            $ref: "#/definitions/validationErrorModel"
-        405:
-          description: "Method not supported Error. Returned if an unsupported http\
-            \ method is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        default:
-          description: "unexpected error"
-          schema:
-            $ref: "#/definitions/serverErrorModel"
-      x-swagger-router-controller: "UserController"
+
 
   /user/{id}/invite-user:
     post:
@@ -362,7 +312,54 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "UserController"
-
+      
+  /registration/confirm:
+    post:
+      tags:
+      - "user registration"
+      description: "Confirms a user's registration"
+      operationId: "confrimRegistration"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - in: "body"
+        name: "register"
+        description: "The registration details"
+        required: true
+        schema:
+          $ref: "#/definitions/confirmRegistrationRequest"
+      responses:
+        200:
+          description: "success response that the user's registeration has been confirmed"
+          schema:
+            $ref: "#/definitions/confirmRegistrationResponse"
+        400:
+          description: "Validation Error. Usually caused by a missing or invalid parameter."
+          schema:
+            $ref: "#/definitions/validationErrorModel"
+        405:
+          description: "Method not supported Error. Returned if an unsupported http\
+            \ method is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        406:
+          description: "Content type not supported Error. Returned if an unsupported\
+            \ content type is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        413:
+          description: "Message content too big. Returned if the entity body's size\
+            \ is over the allowed limit."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        default:
+          description: "unexpected error"
+          schema:
+            $ref: "#/definitions/serverErrorModel"
+      x-swagger-router-controller: "RegistrationController"
+      
   /status:
     get:
       tags:
@@ -545,27 +542,28 @@ definitions:
         type: "string"
         description: "The id of the user"
 
-  userRegistrationConfirmationRequest:
+  confirmRegistrationRequest:
     type: "object"
     required:
     - "code"
+    - "number"
     properties:
       code:
         type: "string"
-        description: "The user's registration confirmation code"
+        description: "The registration confirmation code sent to the device"
+      number:
+        type: "string"
+        description: "The cell number to which the registration code was sent"
 
-  userRegistrationConfirmationResponse:
+  confirmRegistrationResponse:
     type: "object"
-    required:
-    - "code"
-    - "userId"
     properties:
       code:
         type: "string"
-        description: "The user's registration confirmation code"
-      userId:
+        description: "The registration confirmation code sent to the device"
+      number:
         type: "string"
-        description: "The id of the user"
+        description: "The cell number to which the registration code was sent"
 
   inviteUserRequest:
     type: "object"
