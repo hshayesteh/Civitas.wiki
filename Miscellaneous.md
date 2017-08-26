@@ -6,6 +6,9 @@ sudo npm cache clean -f
 sudo npm install -g n
 sudo n stable
 ```
+## Redis Data Structures
+https://www.sitepoint.com/using-redis-node-js/
+
 
 ## ES6 new features
 
