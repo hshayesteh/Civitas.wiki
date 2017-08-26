@@ -391,7 +391,7 @@ definitions:
     required:
     - "firstName"
     - "lastName"
-    - "cellNumber"
+    - "msisdn"
     properties:
       firstName:
         type: "string"
@@ -401,11 +401,12 @@ definitions:
         type: "string"
         maxLength: 128
         description: "The lastname of the user"
-      cellNumber:
+      msisdn:
         type: "string"
-        pattern: "^0((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
+        pattern: "^27((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
         maxLength: 128
-        description: "The user's contact's number"
+        description: "The user's contact number"
+        #Ref: http://wa.rwick.com/2016/06/09/validating-south-african-cell-numbers-with-a-regular-expression-regex/
       email:
         type: "string"
         format: "email"
@@ -436,7 +437,7 @@ definitions:
     required:
     - "firstName"
     - "lastName"
-    - "cellNumber"
+    - "msisdn"
     properties:
       firstName:
         type: "string"
@@ -446,11 +447,11 @@ definitions:
         type: "string"
         maxLength: 128
         description: "The lastname of the user"
-      cellNumber:
+      msisdn:
         type: "string"
-        pattern: "^0((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
+        pattern: "^27((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
         maxLength: 128
-        description: "The user's contact's number"
+        description: "The user's contact number"
       email:
         type: "string"
         format: "email"
@@ -519,23 +520,23 @@ definitions:
   contactRequest:
     type: "object"
     required:
-    - "number"
+    - "msisdn"
     properties:
-      number:
+      msisdn:
         type: "string"
-        pattern: "^0((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
+        pattern: "^27((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
         maxLength: 128
-        description: "The user's contact's number"
+        description: "The user's contact number"
 
   contactResponse:
     type: "object"
     required:
-    - "number"
+    - "msisdn"
     - "userId"
     properties:
-      number:
+      msisdn:
         type: "string"
-        description: "The user's contact's number"
+        description: "The user's contact number"
       userId:
         type: "string"
         description: "The id of the user"
@@ -544,12 +545,12 @@ definitions:
     type: "object"
     required:
     - "code"
-    - "number"
+    - "msisdn"
     properties:
       code:
         type: "string"
         description: "The registration confirmation code sent to the device"
-      number:
+      msisdn:
         type: "string"
         description: "The cell number to which the registration code was sent"
 
@@ -559,28 +560,28 @@ definitions:
       code:
         type: "string"
         description: "The registration confirmation code sent to the device"
-      number:
+      msisdn:
         type: "string"
         description: "The cell number to which the registration code was sent"
 
   inviteUserRequest:
     type: "object"
     required:
-    - "number"
+    - "msisdn"
     properties:
-      number:
+      msisdn:
         type: "string"
-        pattern: "^0((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
+        pattern: "^27((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
         maxLength: 128
         description: "The invited user's contact number"
 
   inviteUserResponse:
     type: "object"
     required:
-    - "number"
+    - "msisdn"
     - "userId"
     properties:
-      number:
+      msisdn:
         type: "string"
         description: "The invited user's contact number"
       userId:
