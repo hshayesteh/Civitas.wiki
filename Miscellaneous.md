@@ -1,0 +1,8 @@
+## Upgrading Node
+
+- Just run the following commands in the same order (https://davidwalsh.name/upgrade-nodejs)
+```
+sudo npm cache clean -f
+sudo npm install -g n
+sudo n stable
+```
