@@ -10,3 +10,7 @@ sudo n stable
 ## ES6 new features
 
 https://github.com/lukehoban/es6features
+
+## Async\Await
+
+https://blog.risingstack.com/mastering-async-await-in-nodejs/
