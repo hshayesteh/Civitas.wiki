@@ -259,8 +259,6 @@ paths:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "ContactController"
 
-
-
   /user/{id}/invite-user:
     post:
       tags:
