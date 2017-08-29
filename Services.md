@@ -20,7 +20,7 @@
 
 
 ### [Chat  Service]
-- Handles operations related to `Chat` and `Message` entites 
+- Handles operations related to `Chat` and `Message` entities 
 
 #### [Chat]
 **Actions**: CRUD
@@ -73,13 +73,13 @@
 
 ### [Contact Service]
 
-- Handles operations related to `Address` and `Location` and `Phone number` entites 
+- Handles operations related to `Address` and `Phone number` entities 
 
 #### [Address]
 
 **Actions**: CRUD
 
-**Model**
+**Address Model**
 
 ```
 {
@@ -96,12 +96,7 @@
 } 
 ```
 
-
-#### [Location]
-
-**Actions**: CRUD
-
-**Model**
+**Location Model**
 
 ```
 {
