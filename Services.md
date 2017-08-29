@@ -91,7 +91,8 @@
    "province" (string),(optional)
    "state" (string),(optional),
    "country" (string),
-   "postalCode" (string)
+   "postalCode" (string),
+   "locationId" (_id)
 } 
 ```
 
