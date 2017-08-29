@@ -1,0 +1,1 @@
+please follow https://github.com/felixge/node-style-guide
