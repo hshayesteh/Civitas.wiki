@@ -1,9 +1,9 @@
 ## What you need
 
-- Nodejs
-- Npm (Node package manager)
-- Redis server
-- MongoDB
+- Nodejs (v8.4.0)
+- Npm (v5.3.0)
+- Redis server 
+- MongoDB v3.4.7
 - a clone of the Civitas repo
 
 ## How to install 
