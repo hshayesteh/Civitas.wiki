@@ -310,7 +310,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "UserController"
-      
+
   /registration/confirm:
     post:
       tags:
@@ -357,7 +357,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "RegistrationController"
-      
+
   /status:
     get:
       tags:
@@ -392,6 +392,7 @@ definitions:
     - "firstName"
     - "lastName"
     - "msisdn"
+    - "addresses"
     properties:
       firstName:
         type: "string"
@@ -449,7 +450,7 @@ definitions:
         type: "string"
         maxLength: 128
         description: "The lastname of the user"
-        
+
       msisdn:
         type: "string"
         pattern: "^27((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
@@ -486,11 +487,11 @@ definitions:
         description: "The firstname of the user"
       createdAt:
         type: "string"
-        description: "The created date"        
+        description: "The created date"
       updatedAt:
         type: "string"
-        description: "The updated date"                        
-        
+        description: "The updated date"
+
   userUpdateRequest:
     type: "object"
     properties:
@@ -511,7 +512,7 @@ definitions:
       addresses:
         type: array
         items:
-          $ref: "#/definitions/addressRequest"                 
+          $ref: "#/definitions/addressRequest"
       arCompanies:
         type: "array"
         items:
@@ -527,7 +528,7 @@ definitions:
       avatarId:
         type: "string"
         format: "uuid"
-        description: "The id of user's avatar image"                      
+        description: "The id of user's avatar image"
 
   contactRequest:
     type: "object"
@@ -604,9 +605,9 @@ definitions:
     type: "object"
     properties:
       detail:
-        $ref: "#/definitions/addressDetail" 
+        $ref: "#/definitions/addressDetail"
       location:
-        $ref: "#/definitions/location"         
+        $ref: "#/definitions/location"
       isPrimary:
         type: "boolean"
         description: "Indicates if this is the primary address"
@@ -615,19 +616,19 @@ definitions:
     type: "object"
     properties:
       detail:
-        $ref: "#/definitions/addressDetail" 
+        $ref: "#/definitions/addressDetail"
       location:
-        $ref: "#/definitions/location"         
+        $ref: "#/definitions/location"
       isPrimary:
         type: "boolean"
         description: "Indicates if this is the primary address"
       createdAt:
         type: "string"
-        description: "The created date"        
+        description: "The created date"
       updatedAt:
         type: "string"
-        description: "The updated date"                
-        
+        description: "The updated date"
+
   phoneNumberRequest:
     type: "object"
     required:
@@ -636,12 +637,12 @@ definitions:
     properties:
       number:
         type: "string"
-        description: "The user's phone number"     
+        description: "The user's phone number"
       type:
         type: "string"
         enum: ["personal", "business", "home"]
-        description: "The type of the landline number"    
-        
+        description: "The type of the landline number"
+
   phoneNumberResponse:
     type: "object"
     required:
@@ -650,12 +651,12 @@ definitions:
     properties:
       number:
         type: "string"
-        description: "The user's phone number"     
+        description: "The user's phone number"
       type:
         type: "string"
         enum: ["personal", "business", "home"]
-        description: "The type of the landline number"    
-        
+        description: "The type of the landline number"
+
   addressDetail:
     type: "object"
     required:
@@ -696,7 +697,7 @@ definitions:
       type:
         type: "string"
         enum: ["physical", "postal"]
-        description: "The type of the address"        
+        description: "The type of the address"
 
   location:
     type: "object"
@@ -712,8 +713,8 @@ definitions:
       type:
         type: "string"
         enum: ["Point"]
-        description: "The longitude and latitude of the location"    
-        
+        description: "The longitude and latitude of the location"
+
   serverStatusResponse:
     type: "object"
     required:
@@ -734,7 +735,7 @@ definitions:
         type: "string"
       stack:
         type: "string"
-        
+
   clientErrorModel:
     type: "object"
     required:
@@ -747,7 +748,7 @@ definitions:
         type: "string"
       stack:
         type: "string"
-        
+
   validationErrorModel:
     type: "object"
     required:
