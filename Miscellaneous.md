@@ -6,6 +6,16 @@ sudo npm cache clean -f
 sudo npm install -g n
 sudo n stable
 ```
+## Upgrading Mongo in Ubuntu
+
+- First need to uninstall the current version of mongo
+```
+sudo service mongod stop
+sudo apt-get purge mongodb-org*
+
+```
+- Then follow the instructions in https://tecadmin.net/install-mongodb-on-ubuntu/#
+
 ## Node Redis
 https://www.sitepoint.com/using-redis-node-js/
 http://redis.js.org/
