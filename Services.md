@@ -92,7 +92,7 @@
    "state" (string),(optional),
    "country" (string),
    "postalCode" (string),
-   "locationId" (_id)
+   "location" (location)
 } 
 ```
 
@@ -101,8 +101,7 @@
 ```
 {
     "type": "Point",
-    "coordinates": [-73.856077, 40.848447],
-    "addressId" (_id)
+    "coordinates": [-73.856077, 40.848447]
 }
 ```
 
