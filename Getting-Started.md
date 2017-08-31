@@ -2,7 +2,7 @@
 
 - Nodejs (v8.4.0)
 - Npm (v5.3.0)
-- Redis server 
+- Redis server (v2.8.4)
 - MongoDB v3.4.7
 - a clone of the Civitas repo
 
