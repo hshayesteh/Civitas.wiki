@@ -30,3 +30,7 @@ https://blog.risingstack.com/mastering-async-await-in-nodejs/
 
 ## Some cool libs that we may wanna use:
 https://github.com/chriso/validator.js
+
+## Mongo GeoSpatial
+https://docs.mongodb.com/manual/reference/geojson/
+https://docs.mongodb.com/manual/geospatial-queries/
