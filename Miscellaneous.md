@@ -30,5 +30,3 @@ https://blog.risingstack.com/mastering-async-await-in-nodejs/
 
 ## Some cool libs that we may wanna use:
 https://github.com/chriso/validator.js
-
-https://github.com/digitaledgeit/js-validator-chain
