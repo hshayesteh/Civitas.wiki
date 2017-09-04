@@ -603,6 +603,8 @@ definitions:
 
   addressRequest:
     type: "object"
+    required:
+    - "isPrimary"
     properties:
       detail:
         $ref: "#/definitions/addressDetail"
