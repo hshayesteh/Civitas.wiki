@@ -316,7 +316,7 @@ paths:
       tags:
       - "user registration"
       description: "Confirms a registration"
-      operationId: "confrimRegistration"
+      operationId: "confirmRegistration"
       consumes:
       - "application/json"
       produces:
