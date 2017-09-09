@@ -10,7 +10,7 @@
 
 ### Community
 
-# As an app I need CRUD for community
+- As an app I need CRUD for community
 
 ### Company
 
