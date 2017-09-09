@@ -10,7 +10,7 @@
 
 ### Community
 
-
+# As an app I need CRUD for community
 
 ### Company
 
@@ -56,8 +56,6 @@
 
   - Contact details of the AR groups active in the neighborhood
   - Emergency numbers: Police, Ambulance, ER, Fire department
-
-### Person
 
 
 ### Registration
