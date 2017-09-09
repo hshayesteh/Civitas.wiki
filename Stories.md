@@ -22,16 +22,12 @@
 
 - An an app I need to allow emergency services to be registered along with their geospatial information
 
-### Chat 
-
-### Hub
+### Chat, Hub. Message
 
 - As a user I should be able to send and receive uni-cast (private message) media (image, text, audio, video) messages
 
 - As a user I should be able to send and receive broadcast (group) media (image, text, audio, video) messages
 
-
-### Message
 
 - As a user I need to be able to delete a message
 
