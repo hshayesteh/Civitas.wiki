@@ -1,7 +1,5 @@
 ### User
 
-- As an app I need to be able to locate an active user
-
 - As a user I need a friends list
 
 - As a user I need to be able to add and remove users to my friend list
