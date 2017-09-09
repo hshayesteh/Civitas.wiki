@@ -10,7 +10,6 @@
 
 ### Community
 
-- As an AR company I need to access the community chat groups that I have been linked to
 
 
 ### Company
