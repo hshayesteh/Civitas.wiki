@@ -60,6 +60,7 @@ paths:
       - in: "body"
         name: "user"
         description: "The user entity details"
+
         required: true
         schema:
           $ref: "#/definitions/userRequest"
@@ -393,6 +394,7 @@ definitions:
     - "lastName"
     - "msisdn"
     - "addresses"
+    additionalProperties: false
     properties:
       firstName:
         type: "string"
@@ -494,6 +496,7 @@ definitions:
 
   userUpdateRequest:
     type: "object"
+    additionalProperties: false
     properties:
       firstName:
         type: "string"
@@ -532,6 +535,7 @@ definitions:
 
   contactRequest:
     type: "object"
+    additionalProperties: false
     required:
     - "msisdn"
     properties:
@@ -556,6 +560,7 @@ definitions:
 
   confirmRegistrationRequest:
     type: "object"
+    additionalProperties: false
     required:
     - "code"
     - "msisdn"
@@ -578,6 +583,7 @@ definitions:
         description: "The cell number to which the registration code was sent"
 
   inviteUserRequest:
+    additionalProperties: false
     type: "object"
     required:
     - "msisdn"
@@ -602,6 +608,7 @@ definitions:
         description: "The id of the user"
 
   addressRequest:
+    additionalProperties: false
     type: "object"
     required:
     - "isPrimary"
@@ -632,6 +639,7 @@ definitions:
         description: "The updated date"
 
   phoneNumberRequest:
+    additionalProperties: false
     type: "object"
     required:
     - "type"
@@ -660,6 +668,7 @@ definitions:
         description: "The type of the landline number"
 
   addressDetail:
+    additionalProperties: false
     type: "object"
     required:
     - "line1"
@@ -702,6 +711,7 @@ definitions:
         description: "The type of the address"
 
   location:
+    additionalProperties: false
     type: "object"
     required:
     - "type"
