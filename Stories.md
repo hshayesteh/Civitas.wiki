@@ -56,13 +56,13 @@
 
 - As a user I need to be able to see the following info about a group:
 
- - all members
- - admin
+  - all members
+  - admin
 
 - As a user I need to be able to see the following additional info about a community group:
 
- - Contact details of the AR groups active in the neighborhood
- - Emergency numbers: Police, Ambulance, ER, Fire department
+  - Contact details of the AR groups active in the neighborhood
+  - Emergency numbers: Police, Ambulance, ER, Fire department
 
 ### Person
 
@@ -83,8 +83,8 @@
 
 - As a user I need a Quick Cry button that:
 
- - Sends a special message to my AR company
- - Sends a help message to the other AR companies near me
- - Sends a special message to my community chat group
- - Sends a help request to 5 closest users that in my area
+  - Sends a special message to my AR company
+  - Sends a help message to the other AR companies near me
+  - Sends a special message to my community chat group
+  - Sends a help request to 5 closest users that in my area
 
