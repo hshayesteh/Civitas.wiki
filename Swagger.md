@@ -452,7 +452,6 @@ definitions:
         type: "string"
         maxLength: 128
         description: "The lastname of the user"
-
       msisdn:
         type: "string"
         pattern: "^27((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
@@ -473,6 +472,12 @@ definitions:
           type: "string"
           format: "uuid"
         description: "The ids of the AR companies that service the user"
+      friends:
+        type: "array"
+        items:
+          type: "string"
+          format: "uuid"
+        description: "The ids of the user's friends"
       images:
         type: "array"
         items:
@@ -543,7 +548,7 @@ definitions:
         type: "string"
         pattern: "^27((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
         maxLength: 128
-        description: "The user's contact number"
+        description: "The msisdn of user's contact"
 
   contactResponse:
     type: "object"
@@ -553,7 +558,7 @@ definitions:
     properties:
       msisdn:
         type: "string"
-        description: "The user's contact number"
+        description: "The msisdn of user's contact"
       userId:
         type: "string"
         description: "The id of the user"
