@@ -107,7 +107,7 @@ Here is how you do it:
 ```
 
 ### ZSchema validation
-We use `ZSchema` to validate the responses. Here are some handy tips when we get validation failures:
+We use `ZSchema` to validate the responses. Here are some handy tips when it comes to fixing validation failures:
 
 ### getLastErrors()
 the first thing you should do when you get a failure is to get the errors. Here is how you do it:
