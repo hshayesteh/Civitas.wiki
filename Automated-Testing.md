@@ -1,4 +1,16 @@
 ## How to run the tests
+- Run `npm install` in Civitas root directory to make sure all the dependencies are installed
+- Run `redis-server` as per normal
+- Run the `gateway` service as per normal
+- Run all the other services in `testing` environment:
+```
+ NODE_ENV=testing node index.js
+```
+- Open a new terminal, navigate to the `gateway` project directory of the project and run the following command:
+
+```
+NODE_ENV=testing node testfile.js
+```
 
 ## How to generate the tests
 
