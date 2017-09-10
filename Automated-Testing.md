@@ -51,7 +51,7 @@ node generateEndpointTests.js
   - if it is a newly generated test class, remove all the tests for the status codes that are not relevant to the route or can not be test. For example all our routes have a `default` response schema which is for our `500` error. You should not be able to write a test that returns a `500`, if you are, then we have a problem,  go fix it !!!
 
  
-## Configuring integration for new modules
+## Configuring integration tests for a new modules
 - 'New Module': Add the following config entry to `config/testing.json` in the new module:
 
 ```
