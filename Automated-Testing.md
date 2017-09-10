@@ -6,6 +6,23 @@
 ```
  NODE_ENV=testing node index.js
 ```
+- Inside the `server/gateway/testfile.js`, look for the following array
+```
+var customDir = [
+
+];
+```
+it should be around line `30`
+
+- There add the path to the test class that you want to run, if you leave that empty it will run all the tests in the `tests` directory:
+
+```
+var customDir = [
+  'endpoint/user-test.js'
+];
+```
+
+
 - Open a new terminal, navigate to the `gateway` project directory and run the following command:
 
 ```
@@ -13,6 +30,12 @@ NODE_ENV=testing node testfile.js
 ```
 
 ## How to generate the tests
+This one is a bit tricky and you need to really focus on what you doing otherwise you will end up breaking the existing tests. 
+
+- Navigate to the `gateway` project directory and run the following command:
+```
+node generateEndpointTests.js 
+```
 
 ## Configuring integration for new modules
 - 'New Module': Add the following config entry to `config/testing.json` in the new module:
