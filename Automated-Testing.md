@@ -76,7 +76,9 @@ node generateEndpointTests.js
 
 You can either use [chai](http://chaijs.com/) or preferably the node's built-in [assert](https://nodejs.org/api/assert.html#) library 
 
-## Response
+## Fixing failing tests
+
+### Response
 It is a good idea to check the response of the http call that was returned from the server in case of a failure.
 Here is how you do it:
 
@@ -104,7 +106,7 @@ Here is how you do it:
       });
 ```
 
-## ZSchema validation
+### ZSchema validation
 We use `ZSchema` to validate the responses. Here are some handy tips when we get validation failures:
 
 ### getLastErrors()
