@@ -4,7 +4,7 @@
 
 ## Assertion
 
-You can either use [chai](http://chaijs.com/) or preferably the nodes built in [assert](https://nodejs.org/api/assert.html#) library 
+You can either use [chai](http://chaijs.com/) or preferably the node's built-in [assert](https://nodejs.org/api/assert.html#) library 
 
 ## ZSchema
 We use `ZSchema` to validate the responses. Here are some handy tips when we get validation failures:
