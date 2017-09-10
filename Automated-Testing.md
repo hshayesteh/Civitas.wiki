@@ -2,6 +2,9 @@
 
 ## How to generate the tests
 
+## Assertion
+
+You can either use `chai` or preferably the nodes built in [assert](https://nodejs.org/api/assert.html#) library 
 
 ## ZSchema
 We use `ZSchema` to validate the responses. Here are some handy tips when we get validation failures:
