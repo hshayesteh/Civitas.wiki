@@ -50,4 +50,4 @@ The way that you fix it is by registering a custom format for the missing patter
   });
 ```
 
-This is must be added right in the begining of the class after all the generated formats
+This must be added right in the begining of the class after all the generated formats
