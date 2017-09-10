@@ -48,7 +48,7 @@ node generateEndpointTests.js
 - Here are a couple of things to keep in mind:
   - We should test the returned `status code` (`expect('status code')`)
   - We should test the response schema (`validator.validate(res.body, schema)`)
-  - if it is a newly generated test class, remove all the tests for the status codes that are not relevant to the route or can not be test. For example all our routes have a `default` response schema which is for our `500` error. You should not be able to write a test that returns a `500`, if you are, then go fix it !!!
+  - if it is a newly generated test class, remove all the tests for the status codes that are not relevant to the route or can not be test. For example all our routes have a `default` response schema which is for our `500` error. You should not be able to write a test that returns a `500`, if you are, then we have a problem,  go fix it !!!
 
  
 ## Configuring integration for new modules
