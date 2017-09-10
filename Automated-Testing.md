@@ -6,7 +6,35 @@
 
 You can either use [chai](http://chaijs.com/) or preferably the node's built-in [assert](https://nodejs.org/api/assert.html#) library 
 
-## ZSchema
+## Response
+It is a good idea to check the response of the http call that was returned from the server in case of a failure.
+Here is how you do it:
+
+- Comment out the `expect('code')` function of the `api` otherwise you will get the error before the `end()` method is called
+
+- print the `res` parameter that is injected into the callback function passed to `end` method
+```
+      api.post('/v1/user')
+      .set('Content-Type', 'application/json')
+      .send({
+        user: {
+          "msisdn": "27728120157",
+          "firstName" : "hossein",
+          "lastName" : "shayesteh",
+          "email" : "sdfsd@fsdfsdf.com"
+        }
+      })
+      // .expect(201)
+      .end(function(err, res) {
+        console.log('err', err);
+        if (err) return done(err);
+        console.log('res.body', res.body);
+        validator.validate(res.body, schema).should.be.true;
+        done();
+      });
+```
+
+## ZSchema validation
 We use `ZSchema` to validate the responses. Here are some handy tips when we get validation failures:
 
 ### getLastErrors()
