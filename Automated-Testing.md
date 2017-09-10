@@ -37,6 +37,20 @@ This one is a bit tricky and you need to really focus on what you doing otherwis
 node generateEndpointTests.js 
 ```
 
+- This will go and generate the test classes based on the route definitions present in the swagger yaml file
+- This means that all the existing tests will now be replaced by the a newly generated one as well
+- Obviously this is not what we want, so we will have to go to our git client and revert those changes to the existing tests and only keep the new ones 
+- There is definitely a smarter way of doing this, but we have to live with this for now. And it's not that bad, once you do it a couple of times you will get the hang of it
+
+## How to write new tests
+- Always look at the existing test classes ('endpoint/user-test.js' for example) to get an idea of how tests are written.
+
+- Here are a couple of things to keep in mind:
+  - We should test the returned `status code` (`expect('status code')`)
+  - We should test the response schema (`validator.validate(res.body, schema)`)
+  - if it is a newly generated test class, remove all the tests for the status codes that are not relevant to the route or can not be test. For example all our routes have a `default` response schema which is for our `500` error. You should not be able to write a test that returns a `500`, if you are, then go fix it !!!
+
+ 
 ## Configuring integration for new modules
 - 'New Module': Add the following config entry to `config/testing.json` in the new module:
 
