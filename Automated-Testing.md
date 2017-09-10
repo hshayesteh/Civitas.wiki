@@ -12,7 +12,7 @@ Here is how you do it:
 
 - Comment out the `expect('code')` function of the `api` otherwise you will get the error before the `end()` method is called
 
-- print the `res` parameter that is injected into the callback function passed to `end` method
+- print the `res` and `err` parameters that are injected into the callback function passed to `end` method
 ```
       api.post('/v1/user')
       .set('Content-Type', 'application/json')
