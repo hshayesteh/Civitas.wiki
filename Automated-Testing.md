@@ -2,6 +2,27 @@
 
 ## How to generate the tests
 
+## Configuring integration for new modules
+- 'New Module': Add the following config entry to `config/testing.json` in the new module:
+
+```
+  "logging" : [
+    {
+      "name": "file",
+      "level": "debug",
+      "filename": "/var/log/civitas/{new module}/application-test.log"
+    }
+  ],
+  "mongo": {
+    "database_host" : "mongodb://localhost:27017/{new module}Test",
+    "options" : {
+      "config":{"autoIndex": true}
+    }
+  }
+```
+
+- `Gateway`: Update the `mongo.database_hosts` property in `config/testing.json` to include the host entry for the new modules' testing database 
+
 ## Assertion
 
 You can either use [chai](http://chaijs.com/) or preferably the node's built-in [assert](https://nodejs.org/api/assert.html#) library 
