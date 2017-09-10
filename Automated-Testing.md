@@ -82,7 +82,7 @@ You can either use [chai](http://chaijs.com/) or preferably the node's built-in 
 It is a good idea to check the response of the http call that was returned from the server in case of a failure.
 Here is how you do it:
 
-- Comment out the `expect('code')` function of the `api` otherwise you will get the error before the `end()` method is called
+- Comment out the `expect('code')` function of the `api` object otherwise you will get an error before the `end()` method is called
 
 - print the `res` and `err` parameters that are injected into the callback function passed to `end` method
 ```
