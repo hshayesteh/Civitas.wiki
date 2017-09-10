@@ -6,7 +6,7 @@
 ```
  NODE_ENV=testing node index.js
 ```
-- Open a new terminal, navigate to the `gateway` project directory of the project and run the following command:
+- Open a new terminal, navigate to the `gateway` project directory and run the following command:
 
 ```
 NODE_ENV=testing node testfile.js
