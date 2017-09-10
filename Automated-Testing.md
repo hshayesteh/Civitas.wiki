@@ -11,8 +11,8 @@ We use `ZSchema` to validate the responses. Here are some handy tips when we get
 
 ### getLastErrors()
 the first thing you should do when you get a failure is to get the errors. Here is how you do it:
-- Comment out any assertions that you added on the validate : 
-`assert.ok(validator.validate(res.body, schema), 'The expected schema was not returned');`
+- Comment out any assertions that you added on the validate.Ex:
+`//assert.ok(validator.validate(res.body, schema), 'The expected schema was not returned');`
 - Then add the following:
 ```
 validator.validate(res.body, schema);
