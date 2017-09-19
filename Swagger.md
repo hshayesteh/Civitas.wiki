@@ -600,13 +600,14 @@ definitions:
 
   friendResponse:
     type: "object"
-    required:
-    - "msisdn"
-    - "userId"
     properties:
-      msisdn:
-        type: "string"
-        description: "The msisdn of user's friend"
+      numbers:
+        type: "array"
+        items:
+          type: "string"
+          pattern: "^27((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
+          maxLength: 128
+          description: "The msisdn of user's friend"
       userId:
         type: "string"
         description: "The id of the user"
