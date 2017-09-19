@@ -358,6 +358,53 @@ paths:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "RegistrationController"
 
+  /registration/request:
+    post:
+      tags:
+      - "user registration"
+      description: "Request for a registration"
+      operationId: "requestRegistration"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - in: "body"
+        name: "register"
+        description: "The registration details"
+        required: true
+        schema:
+          $ref: "#/definitions/requestRegistrationRequest"
+      responses:
+        200:
+          description: "success response that the registration request has been sent"
+          schema:
+            $ref: "#/definitions/requestRegistrationResponse"
+        400:
+          description: "Validation Error. Usually caused by a missing or invalid parameter."
+          schema:
+            $ref: "#/definitions/validationErrorModel"
+        405:
+          description: "Method not supported Error. Returned if an unsupported http\
+            \ method is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        406:
+          description: "Content type not supported Error. Returned if an unsupported\
+            \ content type is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        413:
+          description: "Message content too big. Returned if the entity body's size\
+            \ is over the allowed limit."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        default:
+          description: "unexpected error"
+          schema:
+            $ref: "#/definitions/serverErrorModel"
+      x-swagger-router-controller: "RegistrationController"
+      
   /status:
     get:
       tags:
@@ -588,6 +635,22 @@ definitions:
         type: "string"
         description: "The cell number to which the registration code was sent"
 
+  requestRegistrationRequest:
+    type: "object"
+    additionalProperties: false
+    required:
+    - "msisdn"
+    properties:
+      msisdn:
+        type: "string"
+        description: "The cell number to which the registration code will be sent"
+
+  requestRegistrationResponse:
+    type: "object"
+    properties:
+      msisdn:
+        type: "string"
+        description: "The cell number to which the registration code was sent"
   inviteUserRequest:
     additionalProperties: false
     type: "object"
