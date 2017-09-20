@@ -211,7 +211,7 @@ paths:
     post:
       tags:
       - "user friends"
-      description: "Creates a friend for the user"
+      description: "Creates friends for the user"
       operationId: "createFriend"
       consumes:
       - "application/json"
@@ -259,12 +259,11 @@ paths:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "FriendController"
       
-  /user/{id}/invite-user:
-    post:
+    put:
       tags:
-      - "invite user"
-      description: "Allows user to invite another user"
-      operationId: "inviteUser"
+      - "user friends"
+      description: "Updates friends for the user"
+      operationId: "updateFriend"
       consumes:
       - "application/json"
       produces:
@@ -272,20 +271,20 @@ paths:
       parameters:
       - in: "path"
         name: "id"
-        description: "The id of user"
+        description: "The id of user entity"
         required: true
         type: "string"
       - in: "body"
-        name: "invite"
-        description: "The user invitation details"
+        name: "friend"
+        description: "The user friend entity details"
         required: true
         schema:
-          $ref: "#/definitions/inviteUserRequest"
+          $ref: "#/definitions/friendRequest"
       responses:
         200:
-          description: "success response that the user's invitation has been sent"
+          description: "success response that the user friend has been added"
           schema:
-            $ref: "#/definitions/inviteUserResponse"
+            $ref: "#/definitions/friendResponse"
         400:
           description: "Validation Error. Usually caused by a missing or invalid parameter."
           schema:
@@ -309,7 +308,59 @@ paths:
           description: "unexpected error"
           schema:
             $ref: "#/definitions/serverErrorModel"
-      x-swagger-router-controller: "UserController"
+      x-swagger-router-controller: "FriendController"
+      
+  /user/{id}/invite-friend:
+    post:
+      tags:
+      - "invite user"
+      description: "Allows user to invite another user"
+      operationId: "inviteFriend"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - in: "path"
+        name: "id"
+        description: "The id of user"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "invite"
+        description: "The user invitation details"
+        required: true
+        schema:
+          $ref: "#/definitions/inviteFriendRequest"
+      responses:
+        200:
+          description: "success response that the user's invitation has been sent"
+          schema:
+            $ref: "#/definitions/inviteFriendResponse"
+        400:
+          description: "Validation Error. Usually caused by a missing or invalid parameter."
+          schema:
+            $ref: "#/definitions/validationErrorModel"
+        405:
+          description: "Method not supported Error. Returned if an unsupported http\
+            \ method is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        406:
+          description: "Content type not supported Error. Returned if an unsupported\
+            \ content type is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        413:
+          description: "Message content too big. Returned if the entity body's size\
+            \ is over the allowed limit."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        default:
+          description: "unexpected error"
+          schema:
+            $ref: "#/definitions/serverErrorModel"
+      x-swagger-router-controller: "FriendController"
 
   /registration/confirm:
     post:
@@ -652,7 +703,8 @@ definitions:
       msisdn:
         type: "string"
         description: "The cell number to which the registration code was sent"
-  inviteUserRequest:
+        
+  inviteFriendRequest:
     additionalProperties: false
     type: "object"
     required:
@@ -664,7 +716,7 @@ definitions:
         maxLength: 128
         description: "The invited user's contact number"
 
-  inviteUserResponse:
+  inviteFriendResponse:
     type: "object"
     required:
     - "msisdn"
