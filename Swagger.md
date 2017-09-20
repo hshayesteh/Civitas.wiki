@@ -29,7 +29,14 @@ paths:
         - "application/json"
         produces:
         - "application/json"
-        parameters: []
+        parameters:
+        - name: msisdn
+          in: "query"
+          description: "The msisdn of the user"
+          required: false
+          type: "string"
+          pattern: "^27((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
+          maxLength: 128
         responses:
           200:
             description: "An array of users"
@@ -211,7 +218,7 @@ paths:
     post:
       tags:
       - "user friends"
-      description: "Creates friends for the user"
+      description: "Creates a friend for the user"
       operationId: "createFriend"
       consumes:
       - "application/json"
@@ -258,58 +265,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "FriendController"
-      
-    put:
-      tags:
-      - "user friends"
-      description: "Updates friends for the user"
-      operationId: "updateFriend"
-      consumes:
-      - "application/json"
-      produces:
-      - "application/json"
-      parameters:
-      - in: "path"
-        name: "id"
-        description: "The id of user entity"
-        required: true
-        type: "string"
-      - in: "body"
-        name: "friend"
-        description: "The user friend entity details"
-        required: true
-        schema:
-          $ref: "#/definitions/friendRequest"
-      responses:
-        200:
-          description: "success response that the user friend has been added"
-          schema:
-            $ref: "#/definitions/friendResponse"
-        400:
-          description: "Validation Error. Usually caused by a missing or invalid parameter."
-          schema:
-            $ref: "#/definitions/validationErrorModel"
-        405:
-          description: "Method not supported Error. Returned if an unsupported http\
-            \ method is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        default:
-          description: "unexpected error"
-          schema:
-            $ref: "#/definitions/serverErrorModel"
-      x-swagger-router-controller: "FriendController"
-      
+
   /user/{id}/invite-friend:
     post:
       tags:
@@ -409,53 +365,6 @@ paths:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "RegistrationController"
 
-  /registration/request:
-    post:
-      tags:
-      - "user registration"
-      description: "Request for a registration"
-      operationId: "requestRegistration"
-      consumes:
-      - "application/json"
-      produces:
-      - "application/json"
-      parameters:
-      - in: "body"
-        name: "register"
-        description: "The registration details"
-        required: true
-        schema:
-          $ref: "#/definitions/requestRegistrationRequest"
-      responses:
-        200:
-          description: "success response that the registration request has been sent"
-          schema:
-            $ref: "#/definitions/requestRegistrationResponse"
-        400:
-          description: "Validation Error. Usually caused by a missing or invalid parameter."
-          schema:
-            $ref: "#/definitions/validationErrorModel"
-        405:
-          description: "Method not supported Error. Returned if an unsupported http\
-            \ method is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        default:
-          description: "unexpected error"
-          schema:
-            $ref: "#/definitions/serverErrorModel"
-      x-swagger-router-controller: "RegistrationController"
-      
   /status:
     get:
       tags:
@@ -651,14 +560,13 @@ definitions:
 
   friendResponse:
     type: "object"
+    required:
+    - "msisdn"
+    - "userId"
     properties:
-      numbers:
-        type: "array"
-        items:
-          type: "string"
-          pattern: "^27((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
-          maxLength: 128
-          description: "The msisdn of user's friend"
+      msisdn:
+        type: "string"
+        description: "The msisdn of user's friend"
       userId:
         type: "string"
         description: "The id of the user"
@@ -687,23 +595,6 @@ definitions:
         type: "string"
         description: "The cell number to which the registration code was sent"
 
-  requestRegistrationRequest:
-    type: "object"
-    additionalProperties: false
-    required:
-    - "msisdn"
-    properties:
-      msisdn:
-        type: "string"
-        description: "The cell number to which the registration code will be sent"
-
-  requestRegistrationResponse:
-    type: "object"
-    properties:
-      msisdn:
-        type: "string"
-        description: "The cell number to which the registration code was sent"
-        
   inviteFriendRequest:
     additionalProperties: false
     type: "object"
@@ -855,7 +746,8 @@ definitions:
     - "up_time"
     properties:
       up_time:
-        type: "integer"
+        type: "number"
+        format: "double"
 
   serverErrorModel:
     type: "object"
