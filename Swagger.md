@@ -21,39 +21,39 @@ produces:
 paths:
   /user:
     get:
-        tags:
-        - "user"
-        description: "returns all the usere records"
-        operationId: "getAllUsers"
-        consumes:
-        - "application/json"
-        produces:
-        - "application/json"
-        parameters:
-        - name: msisdn
-          in: "query"
-          description: "The msisdn of the user"
-          required: false
-          type: "string"
-          pattern: "^27((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
-          maxLength: 128
-        responses:
-          200:
-            description: "An array of users"
-            schema:
-              type: "array"
-              items:
-                $ref: "#/definitions/userResponse"
-          405:
-            description: "Method not supported Error. Returned if an unsupported http\
-              \ method is used."
-            schema:
-              $ref: "#/definitions/clientErrorModel"
-          default:
-            description: "unexpected error"
-            schema:
-              $ref: "#/definitions/serverErrorModel"
-        x-swagger-router-controller: "UserController"
+      tags:
+      - "user"
+      description: "returns all the user records"
+      operationId: "getAllUsers"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: msisdn
+        in: "query"
+        description: "The msisdn of the user"
+        required: false
+        type: "string"
+        pattern: "^27((60[3-9]|64[0-5])\\d{6}|(7[1-4689]|6[1-3]|8[1-4])\\d{7})$"
+        maxLength: 128
+      responses:
+        200:
+          description: "An array of users"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/userResponse"
+        405:
+          description: "Method not supported Error. Returned if an unsupported http\
+            \ method is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        default:
+          description: "unexpected error"
+          schema:
+            $ref: "#/definitions/serverErrorModel"
+      x-swagger-router-controller: "UserController"
     post:
       tags:
       - "user"
@@ -365,6 +365,193 @@ paths:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "RegistrationController"
 
+  /group:
+    get:
+        tags:
+        - "group"
+        description: "returns all the group records"
+        operationId: "getAllGroups"
+        consumes:
+        - "application/json"
+        produces:
+        - "application/json"
+        responses:
+          200:
+            description: "An array of groups"
+            schema:
+              type: "array"
+              items:
+                $ref: "#/definitions/groupResponse"
+          405:
+            description: "Method not supported Error. Returned if an unsupported http\
+              \ method is used."
+            schema:
+              $ref: "#/definitions/clientErrorModel"
+          default:
+            description: "unexpected error"
+            schema:
+              $ref: "#/definitions/serverErrorModel"
+        x-swagger-router-controller: "GroupController"
+    post:
+      tags:
+      - "group"
+      description: "Creates a group"
+      operationId: "createGroup"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - in: "body"
+        name: "group"
+        description: "The group entity details"
+
+        required: true
+        schema:
+          $ref: "#/definitions/groupRequest"
+      responses:
+        201:
+          description: "success response that the group has been added"
+          schema:
+            $ref: "#/definitions/userResponse"
+        400:
+          description: "Validation Error. Usually caused by a missing or invalid parameter."
+          schema:
+            $ref: "#/definitions/validationErrorModel"
+        405:
+          description: "Method not supported Error. Returned if an unsupported http\
+            \ method is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        406:
+          description: "Content type not supported Error. Returned if an unsupported\
+            \ content type is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        413:
+          description: "Message content too big. Returned if the entity body's size\
+            \ is over the allowed limit."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        default:
+          description: "unexpected error"
+          schema:
+            $ref: "#/definitions/serverErrorModel"
+      x-swagger-router-controller: "GroupController"
+  /group/{id}:
+    put:
+      tags:
+      - "group"
+      description: "Updates a group"
+      operationId: "updateGroup"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - in: "path"
+        name: "id"
+        description: "The id of group entity that will be updated"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "user"
+        description: "The group entity details"
+        required: true
+        schema:
+          $ref: "#/definitions/groupUpdateRequest"
+      responses:
+        200:
+          description: "A single group"
+          schema:
+            $ref: "#/definitions/groupResponse"
+        400:
+          description: "Validation Error. Usually caused by a missing or invalid parameter."
+          schema:
+            $ref: "#/definitions/validationErrorModel"
+        405:
+          description: "Method not supported Error. Returned if an unsupported http\
+            \ method is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        406:
+          description: "Content type not supported Error. Returned if an unsupported\
+            \ content type is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        413:
+          description: "Message content too big. Returned if the entity body's size\
+            \ is over the allowed limit."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        default:
+          description: "unexpected error"
+          schema:
+            $ref: "#/definitions/serverErrorModel"
+      x-swagger-router-controller: "UserGroup"
+    delete:
+        tags:
+        - "group"
+        description: "Deletes a group"
+        operationId: "deleteGroup"
+        consumes:
+        - "application/json"
+        produces:
+        - "application/json"
+        parameters:
+        - in: "path"
+          name: "id"
+          description: "The id of group entity that will be deleted"
+          required: true
+          type: "string"
+        responses:
+          200:
+            description: "An array of groups"
+            schema:
+              type: "array"
+              items:
+                $ref: "#/definitions/groupResponse"
+          405:
+            description: "Method not supported Error. Returned if an unsupported http\
+              \ method is used."
+            schema:
+              $ref: "#/definitions/clientErrorModel"
+          default:
+            description: "unexpected error"
+            schema:
+              $ref: "#/definitions/serverErrorModel"
+        x-swagger-router-controller: "GroupController"
+    get:
+        tags:
+        - "group"
+        description: "Returns a group"
+        operationId: "getSingleGroup"
+        consumes:
+        - "application/json"
+        produces:
+        - "application/json"
+        parameters:
+        - in: "path"
+          name: "id"
+          description: "The id of group entity that will be returned"
+          required: true
+          type: "string"
+        responses:
+          200:
+            description: "A single group"
+            schema:
+              $ref: "#/definitions/groupResponse"
+          405:
+            description: "Method not supported Error. Returned if an unsupported http\
+              \ method is used."
+            schema:
+              $ref: "#/definitions/clientErrorModel"
+          default:
+            description: "unexpected error"
+            schema:
+              $ref: "#/definitions/serverErrorModel"
+        x-swagger-router-controller: "GroupController"
+
   /status:
     get:
       tags:
@@ -505,6 +692,94 @@ definitions:
         type: "string"
         description: "The updated date"
 
+  groupRequest:
+    type: "object"
+    required:
+    - "name"
+    - "type"
+    - "owner"
+    additionalProperties: false
+    properties:
+      name:
+        type: "string"
+        maxLength: 128
+        description: "The name of the group"
+      description:
+        type: "string"
+        maxLength: 128
+        description: "The description of the group"        
+      avatarId:
+        type: "string"
+        format: "uuid"
+        description: "The id of user's avatar image"
+      owner:
+        type: "string"
+        format: "uuid"
+        description: "The id of the group owner"        
+      members:
+        type: "array"
+        items:
+          type: "string"
+          format: "uuid"
+        description: "The ids of the memebers of the group"     
+      type:
+        type: "string"
+        enum: ["user", "community"]
+        description: "The type of the group"
+        
+  groupResponse:
+    type: "object"
+    properties:
+      name:
+        type: "string"
+        maxLength: 128
+        description: "The name of the group"
+      description:
+        type: "string"
+        maxLength: 128
+        description: "The description of the group"        
+      avatarId:
+        type: "string"
+        format: "uuid"
+        description: "The id of user's avatar image"
+      owner:
+        type: "string"
+        format: "uuid"
+        description: "The id of the group owner"        
+      members:
+        type: "array"
+        items:
+          type: "string"
+          format: "uuid"
+        description: "The ids of the memebers of the group"     
+      type:
+        type: "string"
+        enum: ["user", "community"]
+        description: "The type of the group"
+      createdAt:
+        type: "string"
+        description: "The created date"
+      updatedAt:
+        type: "string"
+        description: "The updated date"        
+        
+  groupUpdateRequest:
+    type: "object"
+    additionalProperties: false
+    properties:
+      name:
+        type: "string"
+        maxLength: 128
+        description: "The name of the group"
+      description:
+        type: "string"
+        maxLength: 128
+        description: "The description of the group"        
+      avatarId:
+        type: "string"
+        format: "uuid"
+        description: "The id of user's avatar image"
+        
   userUpdateRequest:
     type: "object"
     additionalProperties: false
