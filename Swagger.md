@@ -413,7 +413,7 @@ paths:
         201:
           description: "success response that the group has been added"
           schema:
-            $ref: "#/definitions/userResponse"
+            $ref: "#/definitions/groupResponse"
         400:
           description: "Validation Error. Usually caused by a missing or invalid parameter."
           schema:
