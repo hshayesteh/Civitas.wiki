@@ -37,7 +37,7 @@ This one is a bit tricky and you need to really focus on what you doing otherwis
 node generateEndpointTests.js 
 ```
 
-- This will go and generate the test classes based on the route definitions present in the swagger yaml file
+- This will go and generate the test classes based on the route definitions present in the swagger yaml file for all the routes that are present in the swagger file.
 - In order to generate the tests for a specific route, in generateEndpointTests.js you need to specify the pathName inside the config, eg: pathName: ['/user/{id}'] and only the tests for that route will be generated, please note that if there are any existing tests, they will be overridden once you run the generateEndPointTest, so you should be careful to just run the tests for the routes you need.
 
 
