@@ -696,7 +696,7 @@ definitions:
     type: "object"
     required:
     - "name"
-    - "type"
+    - "ownerType"
     - "owner"
     additionalProperties: false
     properties:
@@ -722,7 +722,7 @@ definitions:
           type: "string"
           format: "uuid"
         description: "The ids of the memebers of the group"     
-      type:
+      ownerType:
         type: "string"
         enum: ["user", "community"]
         description: "The type of the group"
@@ -752,7 +752,7 @@ definitions:
           type: "string"
           format: "uuid"
         description: "The ids of the memebers of the group"     
-      type:
+      ownerType:
         type: "string"
         enum: ["user", "community"]
         description: "The type of the group"
