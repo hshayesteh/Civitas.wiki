@@ -38,9 +38,8 @@ node generateEndpointTests.js
 ```
 
 - This will go and generate the test classes based on the route definitions present in the swagger yaml file
-- This means that all the existing tests will now be replaced by the a newly generated one as well
-- Obviously this is not what we want, so we will have to go to our git client and revert those changes to the existing tests and only keep the new ones 
-- There is definitely a smarter way of doing this, but we have to live with this for now. And it's not that bad, once you do it a couple of times you will get the hang of it
+- In order to generate the tests for a specific route, in generateEndpointTests.js you need to specify the pathName inside the config, eg: pathName: ['/user/{id}'] and only the tests for that route will be generated, please note that if there are any existing tests, they will be overridden once you run the generateEndPointTest, so you should be careful to just run the tests for the routes you need.
+
 
 ## How to write new tests
 - Always look at the existing test classes ('endpoint/user-test.js' for example) to get an idea of how tests are written.
