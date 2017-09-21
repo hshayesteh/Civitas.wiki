@@ -696,7 +696,6 @@ definitions:
     type: "object"
     required:
     - "name"
-    - "ownerType"
     - "owner"
     additionalProperties: false
     properties:
@@ -713,19 +712,13 @@ definitions:
         format: "uuid"
         description: "The id of user's avatar image"
       owner:
-        type: "string"
-        format: "uuid"
-        description: "The id of the group owner"        
+        $ref: "#/definitions/groupOwner"    
       members:
         type: "array"
         items:
           type: "string"
           format: "uuid"
-        description: "The ids of the memebers of the group"     
-      ownerType:
-        type: "string"
-        enum: ["user", "community"]
-        description: "The type of the group"
+        description: "The ids of the memebers of the group"
         
   groupResponse:
     type: "object"
@@ -743,19 +736,13 @@ definitions:
         format: "uuid"
         description: "The id of user's avatar image"
       owner:
-        type: "string"
-        format: "uuid"
-        description: "The id of the group owner"        
+        $ref: "#/definitions/groupOwner"    
       members:
         type: "array"
         items:
           type: "string"
           format: "uuid"
         description: "The ids of the memebers of the group"     
-      ownerType:
-        type: "string"
-        enum: ["user", "community"]
-        description: "The type of the group"
       createdAt:
         type: "string"
         description: "The created date"
@@ -844,7 +831,8 @@ definitions:
         description: "The msisdn of user's friend"
       userId:
         type: "string"
-        description: "The id of the user"
+        description: "The id of the user"        
+        format: "uuid"
 
   confirmRegistrationRequest:
     type: "object"
@@ -1015,6 +1003,22 @@ definitions:
         enum: ["Point"]
         description: "The longitude and latitude of the location"
 
+  groupOwner:
+    additionalProperties: false
+    type: "object"
+    required:
+    - "kind"
+    - "item"
+    properties:
+      item:
+        type: "string"
+        description: "The id of the owner"        
+        format: "uuid"
+      kind:
+        type: "string"
+        description: "The type of the owner"        
+        enum: ["user", "community"]
+        
   serverStatusResponse:
     type: "object"
     required:
