@@ -1,11 +1,3 @@
-https://github.com/dambileh/Civitas/issues/15
-
-https://github.com/dambileh/Civitas/issues/12
-
-https://github.com/dambileh/Civitas/issues/13
-
-https://github.com/dambileh/Civitas/issues/23
-
 https://github.com/dambileh/Civitas/issues/22
 
 https://github.com/dambileh/Civitas/issues/33
