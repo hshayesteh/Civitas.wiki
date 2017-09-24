@@ -26,17 +26,34 @@
 **Actions**: CRUD
 
 **Model**
+#### [Chat]
+```
+{
+    "admin": {
+        kind: (enum["user", "community"]),
+        item: (_id) the id of the admin who owns this chat
+    },
+    "participant" : {
+       kind: (enum["group", "friend"]),
+       item: (_id) the id of the participant that will receive the message
+    },
+    "messageLane" ([_id]) This is a stack where the new messages are added on top. We need to have some sort of
+                      data retention policy for the messages
+}
+
+```
+
+#### [Chat participant]
 
 ```
 {
-   "type" : (enum["direct", "group"]),
    "status" : (enum["mute", "unmute"]),
-   "ownerId" (_id) it will either a user or a group id
-   "messageLane" ([_id]) This is a stack where the new messages are added on top. We need to have some sort of 
-                      data retention policy for the messages,
-   "participants" ([_id]) the id of the users that participate in the chat
+   "participant": {
+       kind: (enum["user"]),
+       item: (_id)  the id of the participant
+    } ,
+   "chat": (_id) the id of the chat
 }
-
 ```
 
 #### [Message]
@@ -50,16 +67,15 @@
 {
    "content" (string, media),
    "content-type" (enum["text", "media"]),
-   "from" (_id), (this can be a user or group),
-   "to" (this can be a user or group),
-   "type" (enum["unicast", "broadcast"]),
-   "status" (enum["delivered", "sent", "read", "acknowledged", "created"]),
-} 
+   "sender": {
+       kind: (enum["user", "community"]),
+       item: (_id), (The senders id )
+    }
+   "status" (enum["delivered", "sent", "read", "acknowledged", "created", "failed"])
+}
 ```
 
 **Statuses**
-
-```created``` : The initial status of the message meaning that it has departed the client's device
 
 ```acknowledged```: Means the the Message Hub has received the message
 
@@ -69,7 +85,7 @@
 
 ```read```: Means that message was read by the client
 
-
+```failed```: Means that the message hub was unable to send the message
 
 ### [Contact Service]
 
