@@ -904,7 +904,6 @@ definitions:
     type: "object"
     required:
     - "name"
-    - "owner"
     additionalProperties: false
     properties:
       name:
@@ -919,8 +918,6 @@ definitions:
         type: "string"
         format: "uuid"
         description: "The id of user's avatar image"
-      owner:
-        $ref: "#/definitions/groupOwner"    
       members:
         type: "array"
         items:
@@ -942,9 +939,7 @@ definitions:
       avatarId:
         type: "string"
         format: "uuid"
-        description: "The id of user's avatar image"
-      owner:
-        $ref: "#/definitions/groupOwner"    
+        description: "The id of user's avatar image"   
       members:
         type: "array"
         items:
@@ -1210,22 +1205,6 @@ definitions:
         type: "string"
         enum: ["Point"]
         description: "The longitude and latitude of the location"
-
-  groupOwner:
-    additionalProperties: false
-    type: "object"
-    required:
-    - "kind"
-    - "item"
-    properties:
-      item:
-        type: "string"
-        description: "The id of the owner"        
-        format: "uuid"
-      kind:
-        type: "string"
-        description: "The type of the owner"        
-        enum: ["user", "community"]
         
   serverStatusResponse:
     type: "object"
@@ -1293,5 +1272,4 @@ definitions:
           type: "string"
       description:
         type: "string"
-```
 ```
