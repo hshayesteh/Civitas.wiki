@@ -856,6 +856,9 @@ definitions:
         type: "string"
         enum: ["personal", "business", "home"]
         description: "The type of the landline number"
+      isPrimary:
+        type: "boolean"
+        description: "Indicates if this is the primary phone number"
 
   phoneNumberResponse:
     type: "object"
@@ -870,6 +873,9 @@ definitions:
         type: "string"
         enum: ["personal", "business", "home"]
         description: "The type of the landline number"
+      isPrimary:
+        type: "boolean"
+        description: "Indicates if this is the primary phone number"  
         
   personRequest:
     additionalProperties: false
