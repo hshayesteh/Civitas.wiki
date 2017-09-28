@@ -82,7 +82,7 @@
 ```
   {
     "owner": {
-      "kind": {type: String, required: true, enum: ['company', 'person', 'user']},
+      "kind": {type: String, required: true, enum: ['company', 'person', 'user', 'community']},
       "item": { type: schema.ObjectId, refPath: "owner.kind" }
     },
     "detail": {
