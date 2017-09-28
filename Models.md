@@ -5,7 +5,7 @@
     "type": (enum["image" , "video", "audio"]),
     "addressId" (_id),
     "owner": {
-       kind: (enum["user"]),
+       kind: (enum["user", "community"]),
        item: (_id) the id of the owner
    }
 }
