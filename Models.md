@@ -19,7 +19,7 @@
     avatarId: {type: String, required: true},
     "owner": {
         kind: (enum["user", "community"]),
-        item: (_id) the id of the admin who owns this chat
+        item: (_id) the id of the owner
     },
     "type": enum["friend", "group"],
     "participants" : [(_id) the id of the users who participate in the chat],
@@ -33,7 +33,10 @@
 ```
 {
    "status" : (enum["mute", "unmute"]),
-   "user": (_id)  the id of the user,
+    "owner": {
+        kind: (enum["user", "company"]),
+        item: (_id) the id of the owner
+    },
    "chat": (_id) the id of the chat
 }
 ```
