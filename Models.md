@@ -28,7 +28,7 @@
 
 ```
 
-### [Chat PArticipant]
+### [Chat Participant]
 
 ```
 {
