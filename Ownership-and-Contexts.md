@@ -10,9 +10,7 @@ When interacting with gateway, user can be identified by any of the contexts tha
 ### User
 - User does not have an owner.
 - User and can own the following entities explicitly:
-
 `asset`
-
 `chat`
 `chat participant`
 `address`
@@ -20,14 +18,24 @@ When interacting with gateway, user can be identified by any of the contexts tha
 `company`
 
 - User and can own the following entities implicitly:
+
 `asset` via `community`
 
-### Company
-Company is owned by a user and can own the following entities:
-`chat participant`, `address`, 
+`chat participant` via `company`
+
+`address` via `company` or `community`
+
+`company` via `community`
+
+`chat` via `community`
 
 ### Community
-Company is owned by a user and can own the following entities:
+- Community is owned by a user
+- Community can own the following entities explicitly:
 `asset`, `chat`, `address`, `company`
 
+### Company
+- Company is owned by a `user` and `community`
+- Company can own the following entities explicitly:
+`chat participant`, `address` 
 
