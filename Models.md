@@ -28,20 +28,7 @@
 
 ```
 
-### [Chat Participant]
-
-```
-{
-   "status" : (enum["mute", "unmute"]),
-    "owner": {
-        kind: (enum["user", "company"]),
-        item: (_id) the id of the owner
-    },
-   "chat": (_id) the id of the chat
-}
-```
-
-### [Message]
+**Message**
 
 ```
 {
@@ -67,6 +54,19 @@
 
 ```failed```: Means that the message hub was unable to send the message
 
+
+### [Chat Participant]
+
+```
+{
+   "status" : (enum["mute", "unmute"]),
+    "owner": {
+        kind: (enum["user", "company"]),
+        item: (_id) the id of the owner
+    },
+   "chat": (_id) the id of the chat
+}
+```
 
 ### [Phone number (Embedded)]
 
