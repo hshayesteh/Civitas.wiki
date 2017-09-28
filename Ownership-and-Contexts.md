@@ -11,6 +11,7 @@ When interacting with gateway, user can be identified by any of the contexts tha
 - User does not have an owner.
 - User and can own the following entities explicitly:
 `asset`
+
 `chat`
 `chat participant`
 `address`
