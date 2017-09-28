@@ -65,6 +65,16 @@
 ```failed```: Means that the message hub was unable to send the message
 
 
+### [Phone number (Embedded)]
+
+```
+{
+    number: {type: String, required: true},
+    type: {type: String, required: true, enum: ["personal", "business", "home"]},
+    isPrimary: {type: Boolean, required: false}
+}
+```
+
 ### [Address]
 ```
   {
@@ -91,7 +101,6 @@
 ```
 
 ### [Community]
-
 
 ```
 {
@@ -129,7 +138,8 @@
 ```
 {
    "name" (string),
-   "phoneNumbers" : ([_id])
+   "phoneNumbers" : ([_id]),    
+   email: {type: String, required: false},
 } 
 ```
 
