@@ -116,23 +116,22 @@
    },
    "branch" (string),
    "type" (enum["es", "ar"]),
-   "representative" : ([persons]), ids of persons,
+   "representative" : ([persons])
    "addresses" : ([_id]) ,
    "phoneNumbers" : ([_id])
 }
 ```
 
-** Person **
+**Types**
+- type for now is, ES (emergency services), AR (armed response)
+
+**Person**
 ```
 {
    "name" (string),
    "phoneNumbers" : ([_id])
 } 
 ```
-**Types**
-- type for now is, ES (emergency services), AR (armed response)
-
-
 
 ### [Quick Cry]
 
