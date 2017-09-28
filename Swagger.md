@@ -217,7 +217,7 @@ paths:
   /user/{id}/friend:
     post:
       tags:
-      - "user friends"
+      - "user"
       description: "Creates a friend for the user"
       operationId: "createFriend"
       consumes:
@@ -269,7 +269,7 @@ paths:
   /user/{id}/invite-friend:
     post:
       tags:
-      - "invite user"
+      - "user"
       description: "Allows user to invite another user"
       operationId: "inviteFriend"
       consumes:
@@ -321,7 +321,7 @@ paths:
   /registration/confirm:
     post:
       tags:
-      - "user registration"
+      - "registration"
       description: "Confirms a registration"
       operationId: "confirmRegistration"
       consumes:
@@ -365,23 +365,23 @@ paths:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "RegistrationController"
       
-  /person:
+  /company:
     get:
       tags:
-      - "person"
-      description: "returns all the person records"
-      operationId: "getAllPersons"
+      - "company"
+      description: "returns all the company records"
+      operationId: "getAllCompanies"
       consumes:
       - "application/json"
       produces:
       - "application/json"
       responses:
         200:
-          description: "An array of persons"
+          description: "An array of companies"
           schema:
             type: "array"
             items:
-              $ref: "#/definitions/personResponse"
+              $ref: "#/definitions/companyResponse"
         405:
           description: "Method not supported Error. Returned if an unsupported http\
             \ method is used."
@@ -391,30 +391,29 @@ paths:
           description: "unexpected error"
           schema:
             $ref: "#/definitions/serverErrorModel"
-      x-swagger-router-controller: "PersonController"
+      x-swagger-router-controller: "CompanyController"
       
     post:
       tags:
-      - "person"
-      description: "Creates a person"
-      operationId: "createPerson"
+      - "company"
+      description: "Creates a company"
+      operationId: "createCompany"
       consumes:
       - "application/json"
       produces:
       - "application/json"
       parameters:
       - in: "body"
-        name: "person"
-        description: "The person entity details"
-
+        name: "company"
+        description: "The company entity details"
         required: true
         schema:
-          $ref: "#/definitions/personRequest"
+          $ref: "#/definitions/companyRequest"
       responses:
         201:
-          description: "success response that the person has been added"
+          description: "success response that the company has been added"
           schema:
-            $ref: "#/definitions/personResponse"
+            $ref: "#/definitions/companyResponse"
         400:
           description: "Validation Error. Usually caused by a missing or invalid parameter."
           schema:
@@ -438,14 +437,14 @@ paths:
           description: "unexpected error"
           schema:
             $ref: "#/definitions/serverErrorModel"
-      x-swagger-router-controller: "PersonController"
+      x-swagger-router-controller: "CompanyController"
       
-  /person/{id}:
+  /company/{id}:
     put:
       tags:
-      - "person"
-      description: "Updates a person"
-      operationId: "updatePerson"
+      - "company"
+      description: "Updates a company"
+      operationId: "updateCompany"
       consumes:
       - "application/json"
       produces:
@@ -453,20 +452,20 @@ paths:
       parameters:
       - in: "path"
         name: "id"
-        description: "The id of person entity that will be updated"
+        description: "The id of company entity that will be updated"
         required: true
         type: "string"
       - in: "body"
-        name: "person"
-        description: "The person entity details"
+        name: "company"
+        description: "The company entity details"
         required: true
         schema:
-          $ref: "#/definitions/personUpdateRequest"
+          $ref: "#/definitions/companyUpdateRequest"
       responses:
         200:
-          description: "A single person"
+          description: "A single company"
           schema:
-            $ref: "#/definitions/personResponse"
+            $ref: "#/definitions/companyResponse"
         400:
           description: "Validation Error. Usually caused by a missing or invalid parameter."
           schema:
@@ -490,13 +489,13 @@ paths:
           description: "unexpected error"
           schema:
             $ref: "#/definitions/serverErrorModel"
-      x-swagger-router-controller: "PersonController"
+      x-swagger-router-controller: "CompanyController"
       
     delete:
         tags:
-        - "person"
-        description: "Deletes a person"
-        operationId: "deletePerson"
+        - "company"
+        description: "Deletes a company"
+        operationId: "deleteCompany"
         consumes:
         - "application/json"
         produces:
@@ -504,16 +503,14 @@ paths:
         parameters:
         - in: "path"
           name: "id"
-          description: "The id of person entity that will be deleted"
+          description: "The id of company entity that will be deleted"
           required: true
           type: "string"
         responses:
           200:
-            description: "An array of persons"
+            description: "A single company"
             schema:
-              type: "array"
-              items:
-                $ref: "#/definitions/personResponse"
+              $ref: "#/definitions/companyResponse"
           405:
             description: "Method not supported Error. Returned if an unsupported http\
               \ method is used."
@@ -523,12 +520,12 @@ paths:
             description: "unexpected error"
             schema:
               $ref: "#/definitions/serverErrorModel"
-        x-swagger-router-controller: "PersonController"
+        x-swagger-router-controller: "CompanyController"
     get:
         tags:
-        - "user"
-        description: "Returns a person"
-        operationId: "getSinglePerson"
+        - "company"
+        description: "Returns a company"
+        operationId: "getSingleCompany"
         consumes:
         - "application/json"
         produces:
@@ -536,14 +533,14 @@ paths:
         parameters:
         - in: "path"
           name: "id"
-          description: "The id of person entity that will be returned"
+          description: "The id of company entity that will be returned"
           required: true
           type: "string"
         responses:
           200:
-            description: "A single person"
+            description: "A single company"
             schema:
-              $ref: "#/definitions/personResponse"
+              $ref: "#/definitions/companyResponse"
           405:
             description: "Method not supported Error. Returned if an unsupported http\
               \ method is used."
@@ -553,7 +550,7 @@ paths:
             description: "unexpected error"
             schema:
               $ref: "#/definitions/serverErrorModel"
-        x-swagger-router-controller: "PersonController"
+        x-swagger-router-controller: "CompanyController"
         
   /status:
     get:
@@ -877,17 +874,25 @@ definitions:
         type: "boolean"
         description: "Indicates if this is the primary phone number"  
         
-  personRequest:
+  companyRequest:
     additionalProperties: false
     type: "object"
     required:
     - "name"
     - "addresses"
     - "phoneNumbers"
+    - "branch"
     properties:
       name:
         type: "string"
-        description: "The name of the person"
+        description: "The name of the company"
+      branch:
+        type: "string"
+        description: "The name of the branch"  
+      type:
+        type: "string"
+        enum: ["user", "es", "ar"]
+        description: "The type of the company"
       addresses:
         type: array
         items:
@@ -896,14 +901,25 @@ definitions:
         type: array
         items:
           $ref: "#/definitions/phoneNumberRequest"
+      representative:
+        type: array
+        items:
+          $ref: "#/definitions/personRequest"          
         
-  personUpdateRequest:
+  companyUpdateRequest:
     additionalProperties: false
     type: "object"
     properties:
       name:
         type: "string"
-        description: "The name of the person"
+        description: "The name of the company"
+      branch:
+        type: "string"
+        description: "The name of the branch"  
+      type:
+        type: "string"
+        enum: ["user", "es", "ar"]
+        description: "The type of the company"
       addresses:
         type: array
         items:
@@ -911,13 +927,25 @@ definitions:
       phoneNumbers:
         type: array
         items:
-          $ref: "#/definitions/phoneNumberRequest"  
-  personResponse:
+          $ref: "#/definitions/phoneNumberRequest"
+      representative:
+        type: array
+        items:
+          $ref: "#/definitions/personRequest"    
+          
+  companyResponse:
     type: "object"
     properties:
       name:
         type: "string"
-        description: "The name of the person"
+        description: "The name of the company"
+      branch:
+        type: "string"
+        description: "The name of the branch"  
+      type:
+        type: "string"
+        enum: ["user", "es", "ar"]
+        description: "The type of the company"
       addresses:
         type: array
         items:
@@ -925,8 +953,49 @@ definitions:
       phoneNumbers:
         type: array
         items:
+          $ref: "#/definitions/phoneNumberResponse"
+      representative:
+        type: array
+        items:
+          $ref: "#/definitions/personResponse"          
+          
+  personRequest:
+    additionalProperties: false
+    type: "object"
+    required:
+    - "name"
+    - "phoneNumbers"
+    properties:
+      name:
+        type: "string"
+        description: "The name of the person"
+      email:
+        type: "string"
+        format: "email"
+        minLength: 6
+        maxLength: 128        
+      phoneNumbers:
+        type: array
+        items:
+          $ref: "#/definitions/phoneNumberRequest"
+          
+  personResponse:
+    additionalProperties: false
+    type: "object"
+    properties:
+      name:
+        type: "string"
+        description: "The name of the person"
+      email:
+        type: "string"
+        format: "email"
+        minLength: 6
+        maxLength: 128        
+      phoneNumbers:
+        type: array
+        items:
           $ref: "#/definitions/phoneNumberResponse"          
-        
+          
   addressDetail:
     additionalProperties: false
     type: "object"
