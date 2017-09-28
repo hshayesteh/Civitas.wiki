@@ -375,6 +375,15 @@ paths:
       - "application/json"
       produces:
       - "application/json"
+      parameters:
+      - name: "context"
+        in: "header"
+        type: "string"
+        description: "The executing context"
+      - name: "context-id"
+        in: "header"
+        type: "string"
+        description: "The executing context id"     
       responses:
         200:
           description: "An array of companies"
@@ -409,6 +418,14 @@ paths:
         required: true
         schema:
           $ref: "#/definitions/companyRequest"
+      - name: "context"
+        in: "header"
+        type: "string"
+        description: "The executing context"
+      - name: "context-id"
+        in: "header"
+        type: "string"
+        description: "The executing context id"          
       responses:
         201:
           description: "success response that the company has been added"
@@ -461,6 +478,14 @@ paths:
         required: true
         schema:
           $ref: "#/definitions/companyUpdateRequest"
+      - name: "context"
+        in: "header"
+        type: "string"
+        description: "The executing context"
+      - name: "context-id"
+        in: "header"
+        type: "string"
+        description: "The executing context id"         
       responses:
         200:
           description: "A single company"
@@ -506,6 +531,14 @@ paths:
           description: "The id of company entity that will be deleted"
           required: true
           type: "string"
+        - name: "context"
+          in: "header"
+          type: "string"
+          description: "The executing context"
+        - name: "context-id"
+          in: "header"
+          type: "string"
+          description: "The executing context id"       
         responses:
           200:
             description: "A single company"
@@ -536,6 +569,14 @@ paths:
           description: "The id of company entity that will be returned"
           required: true
           type: "string"
+        - name: "context"
+          in: "header"
+          type: "string"
+          description: "The executing context"
+        - name: "context-id"
+          in: "header"
+          type: "string"
+          description: "The executing context id"         
         responses:
           200:
             description: "A single company"
