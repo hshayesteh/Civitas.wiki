@@ -30,7 +30,7 @@ When interacting with gateway, user can be identified by any of the contexts tha
 `chat` via `community`
 
 ### Community
-- Community is owned by a user
+- Community is owned by a `user`
 - Community can own the following entities explicitly:
 `asset`, `chat`, `address`, `company`
 
