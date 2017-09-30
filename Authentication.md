@@ -1,3 +1,4 @@
+## JWT
 We are going to be making use of https://github.com/auth0/node-jsonwebtoken to generate JWT tokens.
 
 JWTs generally have three parts: a header, a payload, and a signature. 
@@ -25,3 +26,7 @@ token is now:
 ```
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dnZWRJbkFzIjoiYWRtaW4iLCJpYXQiOjE0MjI3Nzk2Mzh9.gzSraSYS8EXBxLN_oWnFSRgCzcmJmMjLiuyu5CSpyHI
 ```
+
+## Entitlement Service
+
+`Entitlement` service is responsible for managing the operations related to `JWT`, that is `Token Generation`, `Token Verification` and `Refreshing Token` as well as managing `Role Based Access Control` in our application
