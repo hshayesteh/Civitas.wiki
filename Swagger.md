@@ -367,7 +367,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "RegistrationController"
-      
+
   /company:
     get:
       tags:
@@ -387,7 +387,7 @@ paths:
         in: "header"
         type: "string"
         format: "uuid"
-        description: "The executing context id"     
+        description: "The executing context id"
       responses:
         200:
           description: "An array of companies"
@@ -405,7 +405,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "CompanyController"
-      
+
     post:
       tags:
       - "company"
@@ -430,7 +430,7 @@ paths:
         in: "header"
         type: "string"
         format: "uuid"
-        description: "The executing context id"          
+        description: "The executing context id"
       responses:
         201:
           description: "success response that the company has been added"
@@ -460,7 +460,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "CompanyController"
-      
+
   /company/{id}:
     put:
       tags:
@@ -491,7 +491,7 @@ paths:
       - name: "context-id"
         in: "header"
         type: "string"
-        description: "The executing context id"    
+        description: "The executing context id"
         format: "uuid"
       responses:
         200:
@@ -522,7 +522,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "CompanyController"
-      
+
     delete:
         tags:
         - "company"
@@ -546,7 +546,7 @@ paths:
         - name: "context-id"
           in: "header"
           type: "string"
-          description: "The executing context id"  
+          description: "The executing context id"
           format: "uuid"
         responses:
           200:
@@ -586,7 +586,7 @@ paths:
         - name: "context-id"
           in: "header"
           type: "string"
-          description: "The executing context id"         
+          description: "The executing context id"
         responses:
           200:
             description: "A single company"
@@ -602,7 +602,7 @@ paths:
             schema:
               $ref: "#/definitions/serverErrorModel"
         x-swagger-router-controller: "CompanyController"
-      
+
   /community:
     get:
       tags:
@@ -622,7 +622,7 @@ paths:
         in: "header"
         type: "string"
         format: "uuid"
-        description: "The executing context id"     
+        description: "The executing context id"
       responses:
         200:
           description: "An array of communities"
@@ -640,7 +640,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "CommunityController"
-      
+
     post:
       tags:
       - "community"
@@ -665,7 +665,7 @@ paths:
         in: "header"
         type: "string"
         format: "uuid"
-        description: "The executing context id"          
+        description: "The executing context id"
       responses:
         201:
           description: "success response that the community has been added"
@@ -695,7 +695,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "CommunityController"
-      
+
   /community/{id}:
     put:
       tags:
@@ -726,7 +726,7 @@ paths:
       - name: "context-id"
         in: "header"
         type: "string"
-        description: "The executing context id"    
+        description: "The executing context id"
         format: "uuid"
       responses:
         200:
@@ -757,7 +757,7 @@ paths:
           schema:
             $ref: "#/definitions/serverErrorModel"
       x-swagger-router-controller: "CommunityController"
-      
+
     delete:
         tags:
         - "community"
@@ -781,7 +781,7 @@ paths:
         - name: "context-id"
           in: "header"
           type: "string"
-          description: "The executing context id"  
+          description: "The executing context id"
           format: "uuid"
         responses:
           200:
@@ -821,7 +821,7 @@ paths:
         - name: "context-id"
           in: "header"
           type: "string"
-          description: "The executing context id"         
+          description: "The executing context id"
         responses:
           200:
             description: "A single community"
@@ -837,7 +837,7 @@ paths:
             schema:
               $ref: "#/definitions/serverErrorModel"
         x-swagger-router-controller: "CommunityController"
-        
+
   /status:
     get:
       tags:
@@ -1042,7 +1042,7 @@ definitions:
         description: "The msisdn of user's friend"
       userId:
         type: "string"
-        description: "The id of the user"        
+        description: "The id of the user"
         format: "uuid"
 
   confirmRegistrationRequest:
@@ -1127,8 +1127,8 @@ definitions:
         description: "The type of the landline number"
       isPrimary:
         type: "boolean"
-        description: "Indicates if this is the primary phone number"  
-        
+        description: "Indicates if this is the primary phone number"
+
   companyRequest:
     additionalProperties: false
     type: "object"
@@ -1143,7 +1143,7 @@ definitions:
         description: "The name of the company"
       branch:
         type: "string"
-        description: "The name of the branch"  
+        description: "The name of the branch"
       type:
         type: "string"
         enum: ["ar"]
@@ -1159,8 +1159,8 @@ definitions:
       representative:
         type: array
         items:
-          $ref: "#/definitions/personRequest"          
-        
+          $ref: "#/definitions/personRequest"
+
   companyUpdateRequest:
     additionalProperties: false
     type: "object"
@@ -1170,7 +1170,7 @@ definitions:
         description: "The name of the company"
       branch:
         type: "string"
-        description: "The name of the branch"  
+        description: "The name of the branch"
       type:
         type: "string"
         enum: ["ar"]
@@ -1186,8 +1186,8 @@ definitions:
       representative:
         type: array
         items:
-          $ref: "#/definitions/personRequest"    
-          
+          $ref: "#/definitions/personRequest"
+
   companyResponse:
     type: "object"
     properties:
@@ -1196,7 +1196,7 @@ definitions:
         description: "The name of the company"
       branch:
         type: "string"
-        description: "The name of the branch"  
+        description: "The name of the branch"
       type:
         type: "string"
         enum: ["ar"]
@@ -1212,8 +1212,8 @@ definitions:
       representative:
         type: array
         items:
-          $ref: "#/definitions/personResponse"          
-        
+          $ref: "#/definitions/personResponse"
+
   communityRequest:
     additionalProperties: false
     type: "object"
@@ -1230,8 +1230,8 @@ definitions:
       entities:
         type: array
         items:
-          $ref: "#/definitions/entityRequest"    
-        
+          $ref: "#/definitions/entityRequest"
+
   communityUpdateRequest:
     additionalProperties: false
     type: "object"
@@ -1240,12 +1240,12 @@ definitions:
         type: "string"
         description: "The name of the community"
       address:
-        $ref: "#/definitions/addressRequest"   
+        $ref: "#/definitions/addressRequest"
       entities:
         type: array
         items:
-          $ref: "#/definitions/entityUpdateRequest"    
-          
+          $ref: "#/definitions/entityUpdateRequest"
+
   communityResponse:
     type: "object"
     properties:
@@ -1257,8 +1257,8 @@ definitions:
       entities:
         type: array
         items:
-          $ref: "#/definitions/entityResponse"      
-          
+          $ref: "#/definitions/entityResponse"
+
   entityRequest:
     additionalProperties: false
     type: "object"
@@ -1285,8 +1285,8 @@ definitions:
       representative:
         type: array
         items:
-          $ref: "#/definitions/personRequest"          
-        
+          $ref: "#/definitions/personRequest"
+
   entityUpdateRequest:
     additionalProperties: false
     type: "object"
@@ -1296,7 +1296,7 @@ definitions:
         description: "The name of the entity"
       branch:
         type: "string"
-        description: "The name of the branch" 
+        description: "The name of the branch"
       addresses:
         type: array
         items:
@@ -1308,8 +1308,8 @@ definitions:
       representative:
         type: array
         items:
-          $ref: "#/definitions/personRequest"    
-          
+          $ref: "#/definitions/personRequest"
+
   entityResponse:
     type: "object"
     properties:
@@ -1318,7 +1318,7 @@ definitions:
         description: "The name of the entity"
       branch:
         type: "string"
-        description: "The name of the branch" 
+        description: "The name of the branch"
       addresses:
         type: array
         items:
@@ -1330,8 +1330,8 @@ definitions:
       representative:
         type: array
         items:
-          $ref: "#/definitions/personResponse"    
-          
+          $ref: "#/definitions/personResponse"
+
   personRequest:
     additionalProperties: false
     type: "object"
@@ -1346,12 +1346,12 @@ definitions:
         type: "string"
         format: "email"
         minLength: 6
-        maxLength: 128        
+        maxLength: 128
       phoneNumbers:
         type: array
         items:
           $ref: "#/definitions/phoneNumberRequest"
-          
+
   personResponse:
     additionalProperties: false
     type: "object"
@@ -1363,11 +1363,11 @@ definitions:
         type: "string"
         format: "email"
         minLength: 6
-        maxLength: 128        
+        maxLength: 128
       phoneNumbers:
         type: array
         items:
-          $ref: "#/definitions/phoneNumberResponse"          
+          $ref: "#/definitions/phoneNumberResponse"
 
   addressRequest:
     additionalProperties: false
@@ -1399,7 +1399,7 @@ definitions:
       updatedAt:
         type: "string"
         description: "The updated date"
-        
+
   addressDetail:
     additionalProperties: false
     type: "object"
@@ -1459,7 +1459,7 @@ definitions:
         type: "string"
         enum: ["Point"]
         description: "The longitude and latitude of the location"
-        
+
   serverStatusResponse:
     type: "object"
     required:
