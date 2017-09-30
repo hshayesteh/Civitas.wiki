@@ -940,7 +940,7 @@ definitions:
         description: "The name of the branch"  
       type:
         type: "string"
-        enum: ["user", "es", "ar"]
+        enum: ["es", "ar"]
         description: "The type of the company"
       addresses:
         type: array
@@ -967,7 +967,7 @@ definitions:
         description: "The name of the branch"  
       type:
         type: "string"
-        enum: ["user", "es", "ar"]
+        enum: ["es", "ar"]
         description: "The type of the company"
       addresses:
         type: array
@@ -993,7 +993,7 @@ definitions:
         description: "The name of the branch"  
       type:
         type: "string"
-        enum: ["user", "es", "ar"]
+        enum: ["es", "ar"]
         description: "The type of the company"
       addresses:
         type: array
