@@ -116,6 +116,7 @@ paths:
         description: "The id of user entity that will be updated"
         required: true
         type: "string"
+        format: "uuid"
       - in: "body"
         name: "user"
         description: "The user entity details"
@@ -166,6 +167,7 @@ paths:
           description: "The id of user entity that will be deleted"
           required: true
           type: "string"
+          format: "uuid"
         responses:
           200:
             description: "An array of users"
@@ -198,6 +200,7 @@ paths:
           description: "The id of user entity that will be returned"
           required: true
           type: "string"
+          format: "uuid"
         responses:
           200:
             description: "A single user"
@@ -230,6 +233,7 @@ paths:
         description: "The id of user entity"
         required: true
         type: "string"
+        format: "uuid"
       - in: "body"
         name: "friend"
         description: "The user friend entity details"
@@ -282,6 +286,7 @@ paths:
         description: "The id of user"
         required: true
         type: "string"
+        format: "uuid"
       - in: "body"
         name: "invite"
         description: "The user invitation details"
@@ -472,6 +477,7 @@ paths:
         description: "The id of company entity that will be updated"
         required: true
         type: "string"
+        format: "uuid"
       - in: "body"
         name: "company"
         description: "The company entity details"
@@ -531,6 +537,7 @@ paths:
           description: "The id of company entity that will be deleted"
           required: true
           type: "string"
+          format: "uuid"
         - name: "context"
           in: "header"
           type: "string"
@@ -569,6 +576,7 @@ paths:
           description: "The id of company entity that will be returned"
           required: true
           type: "string"
+          format: "uuid"
         - name: "context"
           in: "header"
           type: "string"
