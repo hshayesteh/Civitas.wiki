@@ -65,8 +65,6 @@ participant to my chat
 
 - As a community I should be able to delete a group chat that I own
 
-- As a community I should be able to CRUD ER companies
-
 - As a community I should be to receive Quick Cry messages from my residents
 
 ### Company
