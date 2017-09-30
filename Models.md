@@ -112,7 +112,7 @@
        item: (_id) the id of the owner
    },
    "name" (string),
-   "addressId" (_id),
+   "address" (_id),
    "companies" ([_id])
 } 
 ```
