@@ -1146,7 +1146,7 @@ definitions:
         description: "The name of the branch"  
       type:
         type: "string"
-        enum: ["user", "es", "ar"]
+        enum: ["ar"]
         description: "The type of the company"
       addresses:
         type: array
@@ -1173,7 +1173,7 @@ definitions:
         description: "The name of the branch"  
       type:
         type: "string"
-        enum: ["user", "es", "ar"]
+        enum: ["ar"]
         description: "The type of the company"
       addresses:
         type: array
@@ -1199,7 +1199,7 @@ definitions:
         description: "The name of the branch"  
       type:
         type: "string"
-        enum: ["user", "es", "ar"]
+        enum: ["ar"]
         description: "The type of the company"
       addresses:
         type: array
@@ -1277,7 +1277,7 @@ definitions:
       addresses:
         type: array
         items:
-          $ref: "#/definitions/addressRequest"
+          $ref: "#/definitions/addressDetail"
       phoneNumbers:
         type: array
         items:
@@ -1300,7 +1300,7 @@ definitions:
       addresses:
         type: array
         items:
-          $ref: "#/definitions/addressRequest"
+          $ref: "#/definitions/addressDetail"
       phoneNumbers:
         type: array
         items:
@@ -1322,7 +1322,7 @@ definitions:
       addresses:
         type: array
         items:
-          $ref: "#/definitions/addressResponse"
+          $ref: "#/definitions/addressDetail"
       phoneNumbers:
         type: array
         items:
