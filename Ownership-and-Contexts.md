@@ -1,6 +1,6 @@
 ## Contexts
 
-We have two types of contexts, `user` and `company`. We a user registers on Civitas, it automatically assumes the context of a `user`. The user can later on create companies and and assume the context of those companies as well.
+We have two types of contexts, `user`, `company` and `community`. When a user registers on Civitas, it automatically assumes the context of a `user`. The user can later on create companies and and assume the context of those companies as well.
 
 When interacting with gateway, user can be identified by any of the contexts that it has been associated with. 
 
@@ -25,17 +25,15 @@ When interacting with gateway, user can be identified by any of the contexts tha
 
 `address` via `company` or `community`
 
-`company` via `community`
-
 `chat` via `community`
 
 ### Community
 - Community is owned by a `user`
 - Community can own the following entities explicitly:
-`asset`, `chat`, `address`, `company`
+`asset`, `chat`, `address`
 
 ### Company
-- Company is owned by a `user` and `community`
+- Company is owned by a `user`
 - Company can own the following entities explicitly:
 `chat participant`, `address` 
 
