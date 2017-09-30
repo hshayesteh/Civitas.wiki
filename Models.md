@@ -112,10 +112,20 @@
        item: (_id) the id of the owner
    },
    "name" (string),
-   "address" (_id
+   "address" (address),
+   "entities" ([Entity]),
 } 
 ```
-
+**Entity**
+```
+{
+   "name" (string),
+   "branch" (string),
+   "representative" : ([persons])
+   "addresses" : ([_id]) ,
+   "phoneNumbers" : ([_id])
+}
+```
 
 ### [Company]
 ```
@@ -136,7 +146,8 @@
 **Types**
 - type for now is, ES (emergency services), AR (armed response)
 
-**Person**
+
+### [Person (embedded)]
 ```
 {
    "name" (string),
@@ -145,7 +156,6 @@
 } 
 ```
 
-### [Quick Cry]
 ### [Quick Cry]
 
 
