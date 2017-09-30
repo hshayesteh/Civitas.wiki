@@ -112,6 +112,7 @@
        item: (_id) the id of the owner
    },
    "name" (string),
+   "representatives" : ([person])
    "address" (address),
    "entities" ([Entity]),
 } 
@@ -121,7 +122,7 @@
 {
    "name" (string),
    "branch" (string),
-   "representative" : ([persons])
+   "representatives" : ([person])
    "addresses" : ([_id]) ,
    "phoneNumbers" : ([_id])
 }
@@ -137,7 +138,7 @@
    },
    "branch" (string),
    "type" (enum["es", "ar"]),
-   "representative" : ([persons])
+   "representatives" : ([person])
    "addresses" : ([_id]) ,
    "phoneNumbers" : ([_id])
 }
