@@ -29,7 +29,7 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dnZWRJbkFzIjoiYWRtaW4iLCJpYXQiOjE0MjI
 
 ## Entitlement Service
 
-`Entitlement` service is responsible for managing the operations related to `JWT`, that is `Token Generation`, `Token Verification` and `Refreshing Token` as well as managing `Role Based Access Control` in our application
+`Entitlement` service is responsible for authentication related operations such as `Token Generation`, `Token Verification` and `Refreshing Token` as well as managing `Role Based Access Control` in our application
 
 ### Workflows
 #### [Token Generation](https://github.com/auth0/node-jsonwebtoken#jwtsignpayload-secretorprivatekey-options-callback)
