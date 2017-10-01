@@ -4,7 +4,7 @@ We have two types of contexts, `user`, `company` and `community`. When a user re
 
 When interacting with gateway, user can be identified by any of the contexts that it has been associated with. 
 
-
+Look at https://github.com/dambileh/Civitas/issues/42 and https://github.com/dambileh/Civitas/issues/45 to see how context gets used 
 ## Ownership
 
 ### User
