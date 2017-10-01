@@ -4,20 +4,25 @@
 code or request for resend
 - Once confirmed, user will be navigated to Inbox view
 
-### Inbox view
-- a call is made to get all chat-participants where user matches the current user
+### Inbox View
+- A call is made to the server to get all `chat-participants` where user matches the current user
 
-### Group Chat room View
-- user clicks on a group item and the message lane is displayed
-- each message has a from property which is the user who sent the message
-- from is used to get the name of the sender of the message and display it
 
-### Friend Chat room View
-- user clicks on a friend item and the message lane is displayed
+### Group Chat View
+- User clicks on a group message item and in the inbox and will be navigated to the chat view
+- All the messages that have been cached on user phones for that chat will be displayed
+- A call is made in the background to the server to get new messages
+- If there are any new messages the user will be notified (not decided how)
+- Each message has a `from` property which is the user who sent the message
 
-### Mute Chat room
-- In the chat room, user clicks on the chat mute menu item
-- A service call is made to the backend to update cha status to mute
+
+### Friend Chat View
+- User clicks on a friend message item and in the inbox and will be navigated to the chat view
+- The rest is more or less same as above
+
+### Mute a Chat
+- In the chat view, user clicks on the chat mute menu item
+- A service call is made to the backend to update chat status to mute
 
 ### Draft view
 - In inbox view, user clicks on the draft FAB button
@@ -27,10 +32,9 @@ code or request for resend
 - In draft view, If a single friend is clicked, user will be navigatged to an
 empty Friend Chat room View where it can initiate a chat with a friend
 - Once the user clicks on the send button, the following should happen on the backend:
-  - A chat entity needs to be created
-  - A chat-participant entity needs to be created for the user and the friend
+  - A [chat](https://github.com/dambileh/Civitas/wiki/Models#chat) entity needs to be created
+  - A [chat-participant](https://github.com/dambileh/Civitas/wiki/Models#chat-participant) entity needs to be created for all of the participants including the chat owner
   - The sending user should get a response containing its chat-participant entity
-  - WIP: the chat-participant REST routes
 
 ### Creating a group chat
 - In Draft view, if multiple friends are selected using long press, then a tick FAB button is displayed
