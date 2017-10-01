@@ -17,7 +17,7 @@ Look at https://github.com/dambileh/Civitas/issues/42 and https://github.com/dam
 `community`
 `company`
 
-- User and can own the following entities implicitly:
+- User can own the following entities implicitly:
 
 `asset` via `community`
 
