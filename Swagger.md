@@ -1272,12 +1272,19 @@ definitions:
       description:
         type: "string"
         description: "The description of the chat"
-      address:
-        $ref: "#/definitions/addressRequest"
-      entities:
-        type: array
+      avatarId:
+        type: "string"
+        description: "The id of the chat avatar stored on user's device"
+      participants:
+        type: "array"
         items:
-          $ref: "#/definitions/entityRequest"
+          type: "string"
+          format: "uuid"
+        description: "The ids of the users that participate in the chat"
+      type:
+        type: "string"
+        enum: ["friend", "group"]
+        description: "The type of the chat"
 
   chatUpdateRequest:
     additionalProperties: false
@@ -1285,27 +1292,72 @@ definitions:
     properties:
       name:
         type: "string"
-        description: "The name of the community"
-      address:
-        $ref: "#/definitions/addressRequest"
-      entities:
-        type: array
+        description: "The name of the chat"
+      description:
+        type: "string"
+        description: "The description of the chat"
+      avatarId:
+        type: "string"
+        description: "The id of the chat avatar stored on user's device"
+      participants:
+        type: "array"
         items:
-          $ref: "#/definitions/entityUpdateRequest"
+          type: "string"
+          format: "uuid"
+        description: "The ids of the users that participate in the chat"
 
   chatResponse:
     type: "object"
     properties:
       name:
         type: "string"
-        description: "The name of the community"
-      address:
-        $ref: "#/definitions/addressResponse"
-      entities:
+        description: "The name of the chat"
+      description:
+        type: "string"
+        description: "The description of the chat"
+      avatarId:
+        type: "string"
+        description: "The id of the chat avatar stored on user's device"
+      participants:
+        type: "array"
+        items:
+          type: "string"
+          format: "uuid"
+        description: "The ids of the users that participate in the chat"
+      type:
+        type: "string"
+        enum: ["friend", "group"]
+        description: "The type of the chat"
+      messageLane:
         type: array
         items:
-          $ref: "#/definitions/entityResponse"
-          
+          $ref: "#/definitions/messageResponse"  
+
+  messageResponse:
+    type: "object"
+    properties:
+      content:
+        type: "string"
+        description: "The content of the message"
+      contentType:
+        type: "string"
+        enum: ["text", "image", "audio", "video"]
+        description: "The type of the content"
+      sender:
+        $ref: "#/definitions/messageSender"  
+  
+  messageSender:
+    type: "object"
+    properties:
+      item:
+        type: "string"
+        format: "uuid"
+        description: "The id of the sender"
+      kind:
+        type: "string"
+        enum: ["user", "community"]
+        description: "The type of the sender"
+        
   entityRequest:
     additionalProperties: false
     type: "object"
