@@ -1259,6 +1259,53 @@ definitions:
         items:
           $ref: "#/definitions/entityResponse"
 
+  chatRequest:
+    additionalProperties: false
+    type: "object"
+    required:
+    - "type"
+    - "participants"
+    properties:
+      name:
+        type: "string"
+        description: "The name of the chat"
+      description:
+        type: "string"
+        description: "The description of the chat"
+      address:
+        $ref: "#/definitions/addressRequest"
+      entities:
+        type: array
+        items:
+          $ref: "#/definitions/entityRequest"
+
+  chatUpdateRequest:
+    additionalProperties: false
+    type: "object"
+    properties:
+      name:
+        type: "string"
+        description: "The name of the community"
+      address:
+        $ref: "#/definitions/addressRequest"
+      entities:
+        type: array
+        items:
+          $ref: "#/definitions/entityUpdateRequest"
+
+  chatResponse:
+    type: "object"
+    properties:
+      name:
+        type: "string"
+        description: "The name of the community"
+      address:
+        $ref: "#/definitions/addressResponse"
+      entities:
+        type: array
+        items:
+          $ref: "#/definitions/entityResponse"
+          
   entityRequest:
     additionalProperties: false
     type: "object"
