@@ -1072,6 +1072,187 @@ paths:
             schema:
               $ref: "#/definitions/serverErrorModel"
         x-swagger-router-controller: "ChatController"
+
+        
+  /chat-participant:
+    get:
+      tags:
+      - "chat-participant"
+      description: "returns all the chat participant records"
+      operationId: "getAllChatParticipants"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "context"
+        in: "header"
+        type: "string"
+        description: "The executing context"
+      - name: "context-id"
+        in: "header"
+        type: "string"
+        format: "uuid"
+        description: "The executing context id"
+      responses:
+        200:
+          description: "An array of chat participants"
+          schema:
+            type: "array"
+            items:
+              $ref: "#/definitions/chatParticipantResponse"
+        405:
+          description: "Method not supported Error. Returned if an unsupported http\
+            \ method is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        default:
+          description: "unexpected error"
+          schema:
+            $ref: "#/definitions/serverErrorModel"
+      x-swagger-router-controller: "ChatParticipantController"
+
+  /chat-participant/{id}:
+    put:
+      tags:
+      - "chat-participant"
+      description: "Updates a chat participant"
+      operationId: "updateChatParticipant"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - in: "path"
+        name: "id"
+        description: "The id of chat participant entity that will be updated"
+        required: true
+        type: "string"
+        format: "uuid"
+      - in: "body"
+        name: "chatParticipant"
+        description: "The chat participant entity details"
+        required: true
+        schema:
+          $ref: "#/definitions/chatParticipantUpdateRequest"
+      - name: "context"
+        in: "header"
+        type: "string"
+        description: "The executing context"
+      - name: "context-id"
+        in: "header"
+        type: "string"
+        description: "The executing context id"
+        format: "uuid"
+      responses:
+        200:
+          description: "Updated chat participant"
+          schema:
+            $ref: "#/definitions/chatParticipantResponse"
+        400:
+          description: "Validation Error. Usually caused by a missing or invalid parameter."
+          schema:
+            $ref: "#/definitions/validationErrorModel"
+        405:
+          description: "Method not supported Error. Returned if an unsupported http\
+            \ method is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        406:
+          description: "Content type not supported Error. Returned if an unsupported\
+            \ content type is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        413:
+          description: "Message content too big. Returned if the entity body's size\
+            \ is over the allowed limit."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        default:
+          description: "unexpected error"
+          schema:
+            $ref: "#/definitions/serverErrorModel"
+      x-swagger-router-controller: "ChatParticipantController"
+
+    delete:
+        tags:
+        - "chat"
+        description: "Deletes a chat participant"
+        operationId: "deleteChatParticipant"
+        consumes:
+        - "application/json"
+        produces:
+        - "application/json"
+        parameters:
+        - in: "path"
+          name: "id"
+          description: "The id of chat participant entity that will be deleted"
+          required: true
+          type: "string"
+          format: "uuid"
+        - name: "context"
+          in: "header"
+          type: "string"
+          description: "The executing context"
+        - name: "context-id"
+          in: "header"
+          type: "string"
+          description: "The executing context id"
+          format: "uuid"
+        responses:
+          200:
+            description: "Deleted chat participant"
+            schema:
+              $ref: "#/definitions/chatParticipantResponse"
+          405:
+            description: "Method not supported Error. Returned if an unsupported http\
+              \ method is used."
+            schema:
+              $ref: "#/definitions/clientErrorModel"
+          default:
+            description: "unexpected error"
+            schema:
+              $ref: "#/definitions/serverErrorModel"
+        x-swagger-router-controller: "ChatParticipantController"
+    get:
+        tags:
+        - "chat-participant"
+        description: "Returns a chat participant"
+        operationId: "getSingleChatParticipant"
+        consumes:
+        - "application/json"
+        produces:
+        - "application/json"
+        parameters:
+        - in: "path"
+          name: "id"
+          description: "The id of chat participant entity that will be returned"
+          required: true
+          type: "string"
+          format: "uuid"
+        - name: "context"
+          in: "header"
+          type: "string"
+          description: "The executing context"
+        - name: "context-id"
+          in: "header"
+          type: "string"
+          description: "The executing context id"
+        responses:
+          200:
+            description: "A single chat participant"
+            schema:
+              $ref: "#/definitions/chatParticipantResponse"
+          405:
+            description: "Method not supported Error. Returned if an unsupported http\
+              \ method is used."
+            schema:
+              $ref: "#/definitions/clientErrorModel"
+          default:
+            description: "unexpected error"
+            schema:
+              $ref: "#/definitions/serverErrorModel"
+        x-swagger-router-controller: "ChatParticipantController"
         
   /status:
     get:
@@ -1568,6 +1749,27 @@ definitions:
         items:
           $ref: "#/definitions/messageResponse"  
 
+  chatParticipantUpdateRequest:
+    additionalProperties: false
+    type: "object"
+    properties:
+      status:
+        type: "string"
+        enum: ["mute", "unmute"]
+        description: "The status of the chat participant"
+        
+  chatParticipantResponse:
+    type: "object"
+    properties:
+      status:
+        type: "string"
+        enum: ["mute", "unmute"]
+        description: "The status of the chat participant"
+      user:
+        $ref: "#/definitions/userResponse"
+      chat:
+        $ref: "#/definitions/chatResponse"  
+          
   messageResponse:
     type: "object"
     properties:
