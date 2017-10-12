@@ -60,10 +60,7 @@
 ```
 {
    "status" : (enum["mute", "unmute"]),
-    "owner": {
-        kind: (enum["user", "company"]),
-        item: (_id) the id of the owner
-    },
+   "owner": (_id) the id of the owner,
    "chat": (_id) the id of the chat
 }
 ```
