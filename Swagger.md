@@ -1109,7 +1109,7 @@ paths:
         201:
           description: "success response that the message has been sent to a chat"
           schema:
-            $ref: "#/definitions/chatMessageResponse"
+            $ref: "#/definitions/chatResponse"
         400:
           description: "Validation Error. Usually caused by a missing or invalid parameter."
           schema:
@@ -1171,7 +1171,7 @@ paths:
           200:
             description: "Deleted chat message"
             schema:
-              $ref: "#/definitions/chatMessageResponse"
+              $ref: "#/definitions/chatResponse"
           405:
             description: "Method not supported Error. Returned if an unsupported http\
               \ method is used."
