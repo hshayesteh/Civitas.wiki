@@ -1073,7 +1073,116 @@ paths:
               $ref: "#/definitions/serverErrorModel"
         x-swagger-router-controller: "ChatController"
 
-        
+  /chat/{id}/message:
+    post:
+      tags:
+      - "chat"
+      description: "Sends a message to a chat"
+      operationId: "sendChatMessage"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - in: "path"
+        name: "id"
+        description: "The id of chat entity that owns the message"
+        required: true
+        type: "string"
+        format: "uuid"      
+      - in: "body"
+        name: "chatMessage"
+        description: "The chat message entity details"
+        required: true
+        schema:
+          $ref: "#/definitions/chatMessageRequest"
+      - name: "context"
+        in: "header"
+        type: "string"
+        description: "The executing context"
+      - name: "context-id"
+        in: "header"
+        type: "string"
+        format: "uuid"
+        description: "The executing context id"
+      responses:
+        201:
+          description: "success response that the message has been sent to a chat"
+          schema:
+            $ref: "#/definitions/chatMessageResponse"
+        400:
+          description: "Validation Error. Usually caused by a missing or invalid parameter."
+          schema:
+            $ref: "#/definitions/validationErrorModel"
+        405:
+          description: "Method not supported Error. Returned if an unsupported http\
+            \ method is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        406:
+          description: "Content type not supported Error. Returned if an unsupported\
+            \ content type is used."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        413:
+          description: "Message content too big. Returned if the entity body's size\
+            \ is over the allowed limit."
+          schema:
+            $ref: "#/definitions/clientErrorModel"
+        default:
+          description: "unexpected error"
+          schema:
+            $ref: "#/definitions/serverErrorModel"
+      x-swagger-router-controller: "ChatMessageController"
+
+  /chat/{id}/message/{messageId}:
+    delete:
+        tags:
+        - "chat"
+        description: "Deletes a chat message"
+        operationId: "deleteChatMessage"
+        consumes:
+        - "application/json"
+        produces:
+        - "application/json"
+        parameters:
+        - in: "path"
+          name: "id"
+          description: "The id of chat entity that owns the message"
+          required: true
+          type: "string"
+          format: "uuid"
+        - in: "path"
+          name: "messageId"
+          description: "The id of chat message entity that will be deleted"
+          required: true
+          type: "string"
+          format: "uuid"          
+        - name: "context"
+          in: "header"
+          type: "string"
+          description: "The executing context"
+        - name: "context-id"
+          in: "header"
+          type: "string"
+          description: "The executing context id"
+          format: "uuid"
+        responses:
+          200:
+            description: "Deleted chat message"
+            schema:
+              $ref: "#/definitions/chatMessageResponse"
+          405:
+            description: "Method not supported Error. Returned if an unsupported http\
+              \ method is used."
+            schema:
+              $ref: "#/definitions/clientErrorModel"
+          default:
+            description: "unexpected error"
+            schema:
+              $ref: "#/definitions/serverErrorModel"
+        x-swagger-router-controller: "ChatMessageController"
+   
   /chat-participant:
     get:
       tags:
@@ -1747,7 +1856,7 @@ definitions:
       messageLane:
         type: array
         items:
-          $ref: "#/definitions/messageResponse"  
+          $ref: "#/definitions/chatMessageResponse"  
 
   chatParticipantUpdateRequest:
     additionalProperties: false
@@ -1770,7 +1879,25 @@ definitions:
       chat:
         $ref: "#/definitions/chatResponse"  
           
-  messageResponse:
+  chatMessageRequest:
+    additionalProperties: false
+    type: "object"
+    required:
+    - "content"
+    - "contentType"
+    - "sender"
+    properties:
+      content:
+        type: "string"
+        description: "The content of the message"
+      contentType:
+        type: "string"
+        enum: ["text", "image", "audio", "video"]
+        description: "The type of the content"
+      sender:
+        $ref: "#/definitions/messageSender"
+        
+  chatMessageResponse:
     type: "object"
     properties:
       content:
@@ -1782,7 +1909,11 @@ definitions:
         description: "The type of the content"
       sender:
         $ref: "#/definitions/messageSender"  
-  
+      status:
+        type: "string"
+        enum: ["delivered", "sent", "read", "acknowledged", "failed"]
+        description: "The status of the message"
+    
   messageSender:
     type: "object"
     properties:
