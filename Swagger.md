@@ -837,7 +837,7 @@ paths:
             schema:
               $ref: "#/definitions/serverErrorModel"
         x-swagger-router-controller: "CommunityController"
-        
+
   /chat:
     get:
       tags:
@@ -1089,7 +1089,7 @@ paths:
         description: "The id of chat entity that owns the message"
         required: true
         type: "string"
-        format: "uuid"      
+        format: "uuid"
       - in: "body"
         name: "chatMessage"
         description: "The chat message entity details"
@@ -1157,7 +1157,7 @@ paths:
           description: "The id of chat message entity that will be deleted"
           required: true
           type: "string"
-          format: "uuid"          
+          format: "uuid"
         - name: "context"
           in: "header"
           type: "string"
@@ -1182,7 +1182,7 @@ paths:
             schema:
               $ref: "#/definitions/serverErrorModel"
         x-swagger-router-controller: "ChatMessageController"
-   
+
   /chat-participant:
     get:
       tags:
@@ -1362,7 +1362,7 @@ paths:
             schema:
               $ref: "#/definitions/serverErrorModel"
         x-swagger-router-controller: "ChatParticipantController"
-        
+
   /status:
     get:
       tags:
@@ -1708,7 +1708,7 @@ definitions:
         type: array
         items:
           $ref: "#/definitions/phoneNumberRequest"
-      representative:
+      representatives:
         type: array
         items:
           $ref: "#/definitions/personRequest"
@@ -1734,7 +1734,7 @@ definitions:
         type: array
         items:
           $ref: "#/definitions/phoneNumberResponse"
-      representative:
+      representatives:
         type: array
         items:
           $ref: "#/definitions/personResponse"
@@ -1856,7 +1856,7 @@ definitions:
       messageLane:
         type: array
         items:
-          $ref: "#/definitions/chatMessageResponse"  
+          $ref: "#/definitions/chatMessageResponse"
 
   chatParticipantUpdateRequest:
     additionalProperties: false
@@ -1866,7 +1866,7 @@ definitions:
         type: "string"
         enum: ["mute", "unmute"]
         description: "The status of the chat participant"
-        
+
   chatParticipantResponse:
     type: "object"
     properties:
@@ -1877,8 +1877,8 @@ definitions:
       user:
         $ref: "#/definitions/userResponse"
       chat:
-        $ref: "#/definitions/chatResponse"  
-          
+        $ref: "#/definitions/chatResponse"
+
   chatMessageRequest:
     additionalProperties: false
     type: "object"
@@ -1896,7 +1896,7 @@ definitions:
         description: "The type of the content"
       sender:
         $ref: "#/definitions/messageSender"
-        
+
   chatMessageResponse:
     type: "object"
     properties:
@@ -1908,12 +1908,12 @@ definitions:
         enum: ["text", "image", "audio", "video"]
         description: "The type of the content"
       sender:
-        $ref: "#/definitions/messageSender"  
+        $ref: "#/definitions/messageSender"
       status:
         type: "string"
         enum: ["delivered", "sent", "read", "acknowledged", "failed"]
         description: "The status of the message"
-    
+
   messageSender:
     type: "object"
     properties:
@@ -1925,7 +1925,7 @@ definitions:
         type: "string"
         enum: ["user", "community"]
         description: "The type of the sender"
-        
+
   entityRequest:
     additionalProperties: false
     type: "object"
@@ -1949,7 +1949,7 @@ definitions:
         type: array
         items:
           $ref: "#/definitions/phoneNumberRequest"
-      representative:
+      representatives:
         type: array
         items:
           $ref: "#/definitions/personRequest"
@@ -1972,7 +1972,7 @@ definitions:
         type: array
         items:
           $ref: "#/definitions/phoneNumberRequest"
-      representative:
+      representatives:
         type: array
         items:
           $ref: "#/definitions/personRequest"
@@ -1994,7 +1994,7 @@ definitions:
         type: array
         items:
           $ref: "#/definitions/phoneNumberResponse"
-      representative:
+      representatives:
         type: array
         items:
           $ref: "#/definitions/personResponse"
