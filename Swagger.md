@@ -1681,7 +1681,7 @@ definitions:
         type: array
         items:
           $ref: "#/definitions/phoneNumberRequest"
-      representative:
+      representatives:
         type: array
         items:
           $ref: "#/definitions/personRequest"
