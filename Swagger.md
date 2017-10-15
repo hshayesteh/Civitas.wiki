@@ -2005,6 +2005,7 @@ definitions:
     required:
     - "name"
     - "phoneNumbers"
+    - "email"
     properties:
       name:
         type: "string"
