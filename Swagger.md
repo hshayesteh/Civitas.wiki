@@ -2019,6 +2019,9 @@ definitions:
         type: array
         items:
           $ref: "#/definitions/phoneNumberRequest"
+      isPrimary:
+        type: "boolean"
+        description: "Indicates if this is the primary person"    
 
   personResponse:
     additionalProperties: false
@@ -2036,7 +2039,10 @@ definitions:
         type: array
         items:
           $ref: "#/definitions/phoneNumberResponse"
-
+      isPrimary:
+        type: "boolean"
+        description: "Indicates if this is the primary person"    
+        
   addressRequest:
     additionalProperties: false
     type: "object"
