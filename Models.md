@@ -149,7 +149,8 @@
 ```
 {
    "name" (string),
-   "phoneNumbers" : ([_id]),    
+   "phoneNumbers" : ([_id]),   
+   "isPrimary": {type: Boolean, required: false}, 
    email: {type: String, required: false},
 } 
 ```
