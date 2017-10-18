@@ -85,16 +85,6 @@ paths:
             \ method is used."
           schema:
             $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
         default:
           description: "unexpected error"
           schema:
@@ -135,16 +125,6 @@ paths:
         405:
           description: "Method not supported Error. Returned if an unsupported http\
             \ method is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
           schema:
             $ref: "#/definitions/clientErrorModel"
         default:
@@ -252,16 +232,6 @@ paths:
             \ method is used."
           schema:
             $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
         default:
           description: "unexpected error"
           schema:
@@ -305,16 +275,6 @@ paths:
             \ method is used."
           schema:
             $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
         default:
           description: "unexpected error"
           schema:
@@ -350,16 +310,6 @@ paths:
         405:
           description: "Method not supported Error. Returned if an unsupported http\
             \ method is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
           schema:
             $ref: "#/definitions/clientErrorModel"
         default:
@@ -445,16 +395,6 @@ paths:
             \ method is used."
           schema:
             $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
         default:
           description: "unexpected error"
           schema:
@@ -507,14 +447,8 @@ paths:
             \ method is used."
           schema:
             $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
+        401:
+          description: "Unauthorized Access"
           schema:
             $ref: "#/definitions/clientErrorModel"
         default:
@@ -558,6 +492,10 @@ paths:
               \ method is used."
             schema:
               $ref: "#/definitions/clientErrorModel"
+          401:
+            description: "Unauthorized Access"
+            schema:
+              $ref: "#/definitions/clientErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -595,6 +533,10 @@ paths:
           405:
             description: "Method not supported Error. Returned if an unsupported http\
               \ method is used."
+            schema:
+              $ref: "#/definitions/clientErrorModel"
+          401:
+            description: "Unauthorized Access"
             schema:
               $ref: "#/definitions/clientErrorModel"
           default:
@@ -680,16 +622,6 @@ paths:
             \ method is used."
           schema:
             $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
         default:
           description: "unexpected error"
           schema:
@@ -742,14 +674,8 @@ paths:
             \ method is used."
           schema:
             $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
+        401:
+          description: "Unauthorized Access"
           schema:
             $ref: "#/definitions/clientErrorModel"
         default:
@@ -793,6 +719,10 @@ paths:
               \ method is used."
             schema:
               $ref: "#/definitions/clientErrorModel"
+          401:
+            description: "Unauthorized Access"
+            schema:
+              $ref: "#/definitions/clientErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -830,6 +760,10 @@ paths:
           405:
             description: "Method not supported Error. Returned if an unsupported http\
               \ method is used."
+            schema:
+              $ref: "#/definitions/clientErrorModel"
+          401:
+            description: "Unauthorized Access"
             schema:
               $ref: "#/definitions/clientErrorModel"
           default:
@@ -915,16 +849,6 @@ paths:
             \ method is used."
           schema:
             $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
         default:
           description: "unexpected error"
           schema:
@@ -977,14 +901,8 @@ paths:
             \ method is used."
           schema:
             $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
+        401:
+          description: "Unauthorized Access"
           schema:
             $ref: "#/definitions/clientErrorModel"
         default:
@@ -1028,6 +946,10 @@ paths:
               \ method is used."
             schema:
               $ref: "#/definitions/clientErrorModel"
+          401:
+            description: "Unauthorized Access"
+            schema:
+              $ref: "#/definitions/clientErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -1065,6 +987,10 @@ paths:
           405:
             description: "Method not supported Error. Returned if an unsupported http\
               \ method is used."
+            schema:
+              $ref: "#/definitions/clientErrorModel"
+          401:
+            description: "Unauthorized Access"
             schema:
               $ref: "#/definitions/clientErrorModel"
           default:
@@ -1119,14 +1045,8 @@ paths:
             \ method is used."
           schema:
             $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
+        401:
+          description: "Unauthorized Access"
           schema:
             $ref: "#/definitions/clientErrorModel"
         default:
@@ -1175,6 +1095,10 @@ paths:
           405:
             description: "Method not supported Error. Returned if an unsupported http\
               \ method is used."
+            schema:
+              $ref: "#/definitions/clientErrorModel"
+          401:
+            description: "Unauthorized Access"
             schema:
               $ref: "#/definitions/clientErrorModel"
           default:
@@ -1267,14 +1191,8 @@ paths:
             \ method is used."
           schema:
             $ref: "#/definitions/clientErrorModel"
-        406:
-          description: "Content type not supported Error. Returned if an unsupported\
-            \ content type is used."
-          schema:
-            $ref: "#/definitions/clientErrorModel"
-        413:
-          description: "Message content too big. Returned if the entity body's size\
-            \ is over the allowed limit."
+        401:
+          description: "Unauthorized Access"
           schema:
             $ref: "#/definitions/clientErrorModel"
         default:
@@ -1318,6 +1236,10 @@ paths:
               \ method is used."
             schema:
               $ref: "#/definitions/clientErrorModel"
+          401:
+            description: "Unauthorized Access"
+            schema:
+              $ref: "#/definitions/clientErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -1355,6 +1277,10 @@ paths:
           405:
             description: "Method not supported Error. Returned if an unsupported http\
               \ method is used."
+            schema:
+              $ref: "#/definitions/clientErrorModel"
+          401:
+            description: "Unauthorized Access"
             schema:
               $ref: "#/definitions/clientErrorModel"
           default:
