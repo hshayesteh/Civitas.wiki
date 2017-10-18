@@ -1690,9 +1690,6 @@ definitions:
     additionalProperties: false
     type: "object"
     properties:
-      name:
-        type: "string"
-        description: "The name of the company"
       branch:
         type: "string"
         description: "The name of the branch"
@@ -2021,7 +2018,7 @@ definitions:
           $ref: "#/definitions/phoneNumberRequest"
       isPrimary:
         type: "boolean"
-        description: "Indicates if this is the primary person"    
+        description: "Indicates if this is the primary person"
 
   personResponse:
     additionalProperties: false
@@ -2041,8 +2038,8 @@ definitions:
           $ref: "#/definitions/phoneNumberResponse"
       isPrimary:
         type: "boolean"
-        description: "Indicates if this is the primary person"    
-        
+        description: "Indicates if this is the primary person"
+
   addressRequest:
     additionalProperties: false
     type: "object"
