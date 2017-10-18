@@ -450,7 +450,7 @@ paths:
         401:
           description: "Unauthorized Access"
           schema:
-            $ref: "#/definitions/clientErrorModel"
+            $ref: "#/definitions/authorizationErrorModel"
         default:
           description: "unexpected error"
           schema:
@@ -495,7 +495,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/clientErrorModel"
+              $ref: "#/definitions/authorizationErrorModel"    
           default:
             description: "unexpected error"
             schema:
@@ -538,7 +538,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/clientErrorModel"
+              $ref: "#/definitions/authorizationErrorModel"                  
           default:
             description: "unexpected error"
             schema:
@@ -677,7 +677,7 @@ paths:
         401:
           description: "Unauthorized Access"
           schema:
-            $ref: "#/definitions/clientErrorModel"
+            $ref: "#/definitions/authorizationErrorModel"    
         default:
           description: "unexpected error"
           schema:
@@ -722,7 +722,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/clientErrorModel"
+              $ref: "#/definitions/authorizationErrorModel"    
           default:
             description: "unexpected error"
             schema:
@@ -765,7 +765,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/clientErrorModel"
+              $ref: "#/definitions/authorizationErrorModel"        
           default:
             description: "unexpected error"
             schema:
@@ -904,7 +904,7 @@ paths:
         401:
           description: "Unauthorized Access"
           schema:
-            $ref: "#/definitions/clientErrorModel"
+            $ref: "#/definitions/authorizationErrorModel"        
         default:
           description: "unexpected error"
           schema:
@@ -949,7 +949,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/clientErrorModel"
+              $ref: "#/definitions/authorizationErrorModel"    
           default:
             description: "unexpected error"
             schema:
@@ -992,7 +992,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/clientErrorModel"
+              $ref: "#/definitions/authorizationErrorModel"    
           default:
             description: "unexpected error"
             schema:
@@ -1048,7 +1048,7 @@ paths:
         401:
           description: "Unauthorized Access"
           schema:
-            $ref: "#/definitions/clientErrorModel"
+            $ref: "#/definitions/authorizationErrorModel"    
         default:
           description: "unexpected error"
           schema:
@@ -1100,7 +1100,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/clientErrorModel"
+              $ref: "#/definitions/authorizationErrorModel"    
           default:
             description: "unexpected error"
             schema:
@@ -1194,7 +1194,7 @@ paths:
         401:
           description: "Unauthorized Access"
           schema:
-            $ref: "#/definitions/clientErrorModel"
+            $ref: "#/definitions/authorizationErrorModel"    
         default:
           description: "unexpected error"
           schema:
@@ -1239,7 +1239,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/clientErrorModel"
+              $ref: "#/definitions/authorizationErrorModel"    
           default:
             description: "unexpected error"
             schema:
@@ -1282,7 +1282,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/clientErrorModel"
+              $ref: "#/definitions/authorizationErrorModel"    
           default:
             description: "unexpected error"
             schema:
@@ -2091,7 +2091,17 @@ definitions:
         type: "string"
       stack:
         type: "string"
-
+  authorizationErrorModel:
+    type: "object"
+    required:
+    - "name"
+    - "message"
+    properties:
+      name:
+        type: "string"
+      message:
+        type: "string"
+        
   validationErrorModel:
     type: "object"
     required:
