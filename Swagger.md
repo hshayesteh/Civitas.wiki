@@ -1669,6 +1669,7 @@ definitions:
     - "name"
     - "address"
     - "entities"
+    - "representatives"
     properties:
       name:
         type: "string"
@@ -1679,20 +1680,25 @@ definitions:
         type: array
         items:
           $ref: "#/definitions/entityRequest"
+      representatives:
+        type: array
+        items:
+          $ref: "#/definitions/personResponse"    
 
   communityUpdateRequest:
     additionalProperties: false
     type: "object"
     properties:
-      name:
-        type: "string"
-        description: "The name of the community"
       address:
         $ref: "#/definitions/addressRequest"
       entities:
         type: array
         items:
           $ref: "#/definitions/entityUpdateRequest"
+      representatives:
+        type: array
+        items:
+          $ref: "#/definitions/personResponse"        
 
   communityResponse:
     type: "object"
@@ -1706,6 +1712,10 @@ definitions:
         type: array
         items:
           $ref: "#/definitions/entityResponse"
+      representatives:
+        type: array
+        items:
+          $ref: "#/definitions/personResponse"                
 
   chatRequest:
     additionalProperties: false
