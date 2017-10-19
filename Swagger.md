@@ -495,7 +495,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/authorizationErrorModel"    
+              $ref: "#/definitions/authorizationErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -538,7 +538,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/authorizationErrorModel"                  
+              $ref: "#/definitions/authorizationErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -677,7 +677,7 @@ paths:
         401:
           description: "Unauthorized Access"
           schema:
-            $ref: "#/definitions/authorizationErrorModel"    
+            $ref: "#/definitions/authorizationErrorModel"
         default:
           description: "unexpected error"
           schema:
@@ -722,7 +722,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/authorizationErrorModel"    
+              $ref: "#/definitions/authorizationErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -765,7 +765,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/authorizationErrorModel"        
+              $ref: "#/definitions/authorizationErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -904,7 +904,7 @@ paths:
         401:
           description: "Unauthorized Access"
           schema:
-            $ref: "#/definitions/authorizationErrorModel"        
+            $ref: "#/definitions/authorizationErrorModel"
         default:
           description: "unexpected error"
           schema:
@@ -949,7 +949,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/authorizationErrorModel"    
+              $ref: "#/definitions/authorizationErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -992,7 +992,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/authorizationErrorModel"    
+              $ref: "#/definitions/authorizationErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -1048,7 +1048,7 @@ paths:
         401:
           description: "Unauthorized Access"
           schema:
-            $ref: "#/definitions/authorizationErrorModel"    
+            $ref: "#/definitions/authorizationErrorModel"
         default:
           description: "unexpected error"
           schema:
@@ -1100,7 +1100,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/authorizationErrorModel"    
+              $ref: "#/definitions/authorizationErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -1194,7 +1194,7 @@ paths:
         401:
           description: "Unauthorized Access"
           schema:
-            $ref: "#/definitions/authorizationErrorModel"    
+            $ref: "#/definitions/authorizationErrorModel"
         default:
           description: "unexpected error"
           schema:
@@ -1239,7 +1239,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/authorizationErrorModel"    
+              $ref: "#/definitions/authorizationErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -1282,7 +1282,7 @@ paths:
           401:
             description: "Unauthorized Access"
             schema:
-              $ref: "#/definitions/authorizationErrorModel"    
+              $ref: "#/definitions/authorizationErrorModel"
           default:
             description: "unexpected error"
             schema:
@@ -1634,7 +1634,7 @@ definitions:
       representatives:
         type: array
         items:
-          $ref: "#/definitions/personRequest"
+          $ref: "#/definitions/personUpdateRequest"
 
   companyResponse:
     type: "object"
@@ -1683,7 +1683,7 @@ definitions:
       representatives:
         type: array
         items:
-          $ref: "#/definitions/personResponse"    
+          $ref: "#/definitions/personResponse"
 
   communityUpdateRequest:
     additionalProperties: false
@@ -1698,7 +1698,7 @@ definitions:
       representatives:
         type: array
         items:
-          $ref: "#/definitions/personResponse"        
+          $ref: "#/definitions/personUpdateRequest"
 
   communityResponse:
     type: "object"
@@ -1715,7 +1715,7 @@ definitions:
       representatives:
         type: array
         items:
-          $ref: "#/definitions/personResponse"                
+          $ref: "#/definitions/personResponse"
 
   chatRequest:
     additionalProperties: false
@@ -1867,6 +1867,7 @@ definitions:
     - "addresses"
     - "phoneNumbers"
     - "branch"
+    - "representatives"
     properties:
       name:
         type: "string"
@@ -1939,6 +1940,26 @@ definitions:
     - "name"
     - "phoneNumbers"
     - "email"
+    properties:
+      name:
+        type: "string"
+        description: "The name of the person"
+      email:
+        type: "string"
+        format: "email"
+        minLength: 6
+        maxLength: 128
+      phoneNumbers:
+        type: array
+        items:
+          $ref: "#/definitions/phoneNumberRequest"
+      isPrimary:
+        type: "boolean"
+        description: "Indicates if this is the primary person"
+
+  personUpdateRequest:
+    additionalProperties: false
+    type: "object"
     properties:
       name:
         type: "string"
@@ -2111,7 +2132,7 @@ definitions:
         type: "string"
       message:
         type: "string"
-        
+
   validationErrorModel:
     type: "object"
     required:
