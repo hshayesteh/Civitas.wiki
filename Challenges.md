@@ -9,5 +9,6 @@ Some fruit for thought (read this after you have read the above solution), we ca
 
 #### How do we capture the location of the user in ionic at the time where a message is sent
 
-#### Socket.io will stop working once we scale . Read [Solution](https://github.com/rajaraodv/redispubsub#socketio-and-sticky-sessions) for how we can fix it
+#### Socket.io will stop working once we scale . 
+- Read [Solution](https://github.com/rajaraodv/redispubsub#socketio-and-sticky-sessions) for how we can fix it
 - This is another link that sort of talks about the same thing as well express session sharing [Express Session](https://code.tutsplus.com/tutorials/multi-instance-nodejs-app-in-paas-using-redis-pubsub--cms-22239)
