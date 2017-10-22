@@ -101,14 +101,17 @@ up and sent to the server (chat/{id}/message)
 ### Leaving a group chat
 - this can be accomplished by removing the chat-participant record for the
 user
+- the user needs to be removed from the chat.participants list as well
 
 ### Deleting a friend chat
 - this can be accomplished by removing the chat-participant record for the
 user
-- If there is no other chat-participant record that is refrencing the chat,
+- the user needs to be removed from the chat.participants list as well
+- If there is no other chat-participant record that is referencing the chat,
 then the chat record should be removed as well
 
 ### Deleting a group chat by admin
-- Deleting a group chat should delete the all the chat-participants
+
+- Deleting a group chat should delete the chat record along with all the chat-participants
 
 ### Deleting a message
