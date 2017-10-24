@@ -545,6 +545,10 @@ paths:
               \ method is used."
             schema:
               $ref: "#/definitions/clientErrorModel"
+          400:
+            description: "Validation Error. Usually caused by a missing or invalid parameter."
+            schema:
+              $ref: "#/definitions/validationErrorModel"              
           404:
             description: "Resource Not Found"
             schema:
@@ -733,6 +737,10 @@ paths:
               \ method is used."
             schema:
               $ref: "#/definitions/clientErrorModel"
+          400:
+            description: "Validation Error. Usually caused by a missing or invalid parameter."
+            schema:
+              $ref: "#/definitions/validationErrorModel"                  
           401:
             description: "Unauthorized Access"
             schema:
@@ -776,6 +784,10 @@ paths:
               \ method is used."
             schema:
               $ref: "#/definitions/clientErrorModel"
+          400:
+            description: "Validation Error. Usually caused by a missing or invalid parameter."
+            schema:
+              $ref: "#/definitions/validationErrorModel"                  
           404:
             description: "Resource Not Found"
             schema:
@@ -965,6 +977,10 @@ paths:
               \ method is used."
             schema:
               $ref: "#/definitions/clientErrorModel"
+          400:
+            description: "Validation Error. Usually caused by a missing or invalid parameter."
+            schema:
+              $ref: "#/definitions/validationErrorModel"                  
           401:
             description: "Unauthorized Access"
             schema:
@@ -1008,6 +1024,10 @@ paths:
               \ method is used."
             schema:
               $ref: "#/definitions/clientErrorModel"
+          400:
+            description: "Validation Error. Usually caused by a missing or invalid parameter."
+            schema:
+              $ref: "#/definitions/validationErrorModel"                  
           401:
             description: "Unauthorized Access"
             schema:
@@ -1121,6 +1141,10 @@ paths:
               \ method is used."
             schema:
               $ref: "#/definitions/clientErrorModel"
+          400:
+            description: "Validation Error. Usually caused by a missing or invalid parameter."
+            schema:
+              $ref: "#/definitions/validationErrorModel"                  
           401:
             description: "Unauthorized Access"
             schema:
@@ -1260,6 +1284,10 @@ paths:
               \ method is used."
             schema:
               $ref: "#/definitions/clientErrorModel"
+          400:
+            description: "Validation Error. Usually caused by a missing or invalid parameter."
+            schema:
+              $ref: "#/definitions/validationErrorModel"                  
           401:
             description: "Unauthorized Access"
             schema:
@@ -1307,6 +1335,10 @@ paths:
             description: "Unauthorized Access"
             schema:
               $ref: "#/definitions/authorizationErrorModel"
+          400:
+            description: "Validation Error. Usually caused by a missing or invalid parameter."
+            schema:
+              $ref: "#/definitions/validationErrorModel"                  
           404:
             description: "Resource Not Found"
             schema:
