@@ -24,7 +24,7 @@ http://redis.js.org/
 
 https://github.com/lukehoban/es6features
 
-## Async\Await
+## Async/Await
 
 https://blog.risingstack.com/mastering-async-await-in-nodejs/
 
